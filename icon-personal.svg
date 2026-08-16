@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#241a06"/>
+    <stop offset="100%" stop-color="#080604"/>
+  </radialGradient>
+  <radialGradient id="cglow" cx="50%" cy="50%" r="45%">
+    <stop offset="0%" stop-color="#C8A550" stop-opacity="0.15"/>
+    <stop offset="100%" stop-color="#C8A550" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="15%" y1="0%" x2="85%" y2="100%">
+    <stop offset="0%" stop-color="#FBF0A0"/>
+    <stop offset="25%" stop-color="#E2B84A"/>
+    <stop offset="60%" stop-color="#9A6C18"/>
+    <stop offset="100%" stop-color="#C8A040"/>
+  </linearGradient>
+  <linearGradient id="goldB" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#F0D070"/>
+    <stop offset="100%" stop-color="#8A6018"/>
+  </linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.9"/>
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#C8A550" flood-opacity="0.35"/>
+  </filter>
+</defs>
+<rect width="220" height="220" rx="26" fill="url(#bg)"/>
+<rect width="220" height="220" rx="26" fill="url(#cglow)"/>
+<!-- Star burst background glow -->
+<circle cx="110" cy="110" r="65" fill="rgba(200,165,80,0.06)"/>
+<!-- Main star -->
+<g filter="url(#sh)">
+  <path d="M110,42 L122,82 L164,82 L131,106 L143,146 L110,122 L77,146 L89,106 L56,82 L98,82 Z" fill="url(#gold)"/>
+  <!-- Star highlight -->
+  <path d="M110,42 L122,82 L110,74 L98,82 Z" fill="rgba(255,248,160,0.4)"/>
+  <path d="M110,42 L116,62 L104,62 Z" fill="rgba(255,252,200,0.5)"/>
+</g>
+<!-- Center circle -->
+<circle cx="110" cy="104" r="22" fill="#1a1008" opacity="0.85"/>
+<!-- Person in center -->
+<g filter="url(#sh)">
+  <circle cx="110" cy="94" r="9" fill="url(#goldB)"/>
+  <path d="M92,118 Q92,104 110,104 Q128,104 128,118" fill="url(#goldB)"/>
+</g>
+<!-- Checkmark on bottom right -->
+<g filter="url(#sh)">
+  <circle cx="148" cy="152" r="18" fill="url(#gold)"/>
+  <circle cx="148" cy="148" r="6" fill="rgba(255,248,160,0.3)"/>
+  <polyline points="139,152 146,160 158,143" fill="none" stroke="#5A3808" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אפשרויות כפתור על הרקע החום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Heebo',sans-serif; direction:rtl; background:#805E46; padding:30px 20px 60px; }
+  .head { text-align:center; color:#FFFFFF; font-size:19px; font-weight:900; margin-bottom:6px; }
+  .sub  { text-align:center; color:#FCF7EF; font-size:14px; margin-bottom:34px; }
+  .row { max-width:560px; margin:0 auto 34px; text-align:center; }
+  .tag { color:#FFF3E2; font-size:14px; font-weight:800; margin-bottom:12px; letter-spacing:.5px; }
+  .tag em { font-style:normal; font-weight:500; opacity:.75; font-size:12.5px; display:block; margin-top:3px; }
+
+  .b {
+    display:inline-block; position:relative; overflow:hidden;
+    font-family:'Heebo',sans-serif; font-size:17px; font-weight:900;
+    padding:16px 34px; border-radius:12px; border:none;
+    text-decoration:none; width:100%; max-width:420px; text-align:center;
+    transition:transform .12s ease;
+  }
+  .b::before {
+    content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+    background:linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.14) 26%, rgba(255,255,255,.04) 42%, rgba(255,255,255,0) 58%);
+  }
+
+  /* 1 — קרם שמנת */
+  .b1 { background:linear-gradient(135deg,#F7E9D4,#FFF8EC,#FFFDF7,#FFF8EC,#F7E9D4); color:#4A2C1A;
+        text-shadow:0 1px 1px rgba(255,255,255,.6);
+        box-shadow:0 7px 0 0 #A88358, 0 9px 3px 0 rgba(30,15,6,.34), 0 18px 30px rgba(30,15,6,.3), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -5px 12px rgba(150,110,60,.18); }
+
+  /* 2 — זהב שמפניה */
+  .b2 { background:linear-gradient(135deg,#D9B36A,#F2D9A3,#FBEDCB,#F2D9A3,#D9B36A); color:#3A2113;
+        text-shadow:0 1px 1px rgba(255,250,240,.5);
+        box-shadow:0 7px 0 0 #8A6531, 0 9px 3px 0 rgba(30,15,6,.36), 0 18px 30px rgba(30,15,6,.32), inset 0 2px 0 rgba(255,252,244,.8), inset 0 -5px 12px rgba(120,85,35,.22); }
+
+  /* 3 — לבן נקי */
+  .b3 { background:linear-gradient(135deg,#FFFFFF,#FFFFFF,#FFFFFF); color:#5C3320;
+        box-shadow:0 7px 0 0 #B08F6A, 0 9px 3px 0 rgba(30,15,6,.32), 0 18px 30px rgba(30,15,6,.3), inset 0 -4px 10px rgba(160,120,70,.14); }
+
+  /* 4 — קרמל חי */
+  .b4 { background:linear-gradient(135deg,#C58A3F,#EBB463,#FBD79A,#EBB463,#C58A3F); color:#3A2113;
+        text-shadow:0 1px 1px rgba(255,248,235,.45);
+        box-shadow:0 7px 0 0 #7A5320, 0 9px 3px 0 rgba(30,15,6,.4), 0 18px 32px rgba(30,15,6,.34), inset 0 2px 0 rgba(255,250,235,.7), inset 0 -5px 12px rgba(110,72,25,.28); }
+
+  /* 5 — קרם עם מסגרת זהב */
+  .b5 { background:linear-gradient(135deg,#FFF6E6,#FFFDF6,#FFF6E6); color:#4A2C1A;
+        border:2px solid #E8C88A !important;
+        text-shadow:0 1px 1px rgba(255,255,255,.6);
+        box-shadow:0 7px 0 0 #9C7A4C, 0 9px 3px 0 rgba(30,15,6,.34), 0 18px 30px rgba(30,15,6,.3), inset 0 2px 0 rgba(255,255,255,.9); }
+
+  /* 6 — ורדרד שמנת */
+  .b6 { background:linear-gradient(135deg,#F6DCC4,#FDEEDC,#FFF7EE,#FDEEDC,#F6DCC4); color:#5A3320;
+        text-shadow:0 1px 1px rgba(255,255,255,.55);
+        box-shadow:0 7px 0 0 #A87F58, 0 9px 3px 0 rgba(30,15,6,.34), 0 18px 30px rgba(30,15,6,.3), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -5px 12px rgba(150,105,60,.2); }
+
+  .b:hover { transform:translateY(3px); }
+</style>
+</head>
+<body>
+
+<div class="head">איזה כפתור עובד הכי טוב על הרקע?</div>
+<div class="sub">אותו רקע בדיוק כמו בדף</div>
+
+<div class="row"><div class="tag">1 — קרם שמנת<em>הכי רך ונקי</em></div><a href="#" class="b b1">אני רוצה את המתכון הזה ←</a></div>
+<div class="row"><div class="tag">2 — זהב שמפניה<em>יוקרתי, מתחבר לזהב בדף</em></div><a href="#" class="b b2">אני רוצה את המתכון הזה ←</a></div>
+<div class="row"><div class="tag">3 — לבן נקי<em>הכי ניגודי ובולט</em></div><a href="#" class="b b3">אני רוצה את המתכון הזה ←</a></div>
+<div class="row"><div class="tag">4 — קרמל חי<em>חם ועשיר</em></div><a href="#" class="b b4">אני רוצה את המתכון הזה ←</a></div>
+<div class="row"><div class="tag">5 — קרם עם מסגרת זהב<em>עדין עם הדגשה</em></div><a href="#" class="b b5">אני רוצה את המתכון הזה ←</a></div>
+<div class="row"><div class="tag">6 — שמנת ורדרדה<em>חמים ורך</em></div><a href="#" class="b b6">אני רוצה את המתכון הזה ←</a></div>
+
+</body>
+</html>

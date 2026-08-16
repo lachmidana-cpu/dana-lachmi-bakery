@@ -1,0 +1,81 @@
+{
+  "redirects": [
+    {
+      "source": "/thank-you.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "deploy-beta-three-50.vercel.app"
+        }
+      ],
+      "destination": "https://lp.dana-lachmi.co.il/thank-you.html",
+      "permanent": false
+    },
+    {
+      "source": "/babka",
+      "destination": "/BABKA/",
+      "permanent": false
+    },
+    {
+      "source": "/babka/",
+      "destination": "/BABKA/",
+      "permanent": false
+    },
+    {
+      "source": "/Babka/",
+      "destination": "/BABKA/",
+      "permanent": false
+    },
+    {
+      "source": "/babka/:path*",
+      "destination": "/BABKA/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Babka",
+      "destination": "/BABKA/",
+      "permanent": false
+    },
+    {
+      "source": "/Babka/:path*",
+      "destination": "/BABKA/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ty-choc",
+      "destination": "/thank-you-chocolate-cake.html"
+    },
+    {
+      "source": "/thank-you-chocolate-cake",
+      "destination": "/thank-you-chocolate-cake.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*\\.(?:jpg|jpeg|png|webp|svg|gif|ico|woff2|woff|ttf|otf)$)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.html$)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cardcom-sync?key=655fd0042b5e6687e6d3a8c6df34d8cc&hours=26",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}

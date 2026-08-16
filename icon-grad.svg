@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#241a06"/>
+    <stop offset="100%" stop-color="#080604"/>
+  </radialGradient>
+  <radialGradient id="cglow" cx="50%" cy="50%" r="45%">
+    <stop offset="0%" stop-color="#C8A550" stop-opacity="0.15"/>
+    <stop offset="100%" stop-color="#C8A550" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="15%" y1="0%" x2="85%" y2="100%">
+    <stop offset="0%" stop-color="#FBF0A0"/>
+    <stop offset="25%" stop-color="#E2B84A"/>
+    <stop offset="60%" stop-color="#9A6C18"/>
+    <stop offset="100%" stop-color="#C8A040"/>
+  </linearGradient>
+  <linearGradient id="goldSide" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#C8A040"/>
+    <stop offset="100%" stop-color="#5A3C08"/>
+  </linearGradient>
+  <linearGradient id="stem" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#E2B84A"/>
+    <stop offset="100%" stop-color="#7A5010"/>
+  </linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.9"/>
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#C8A550" flood-opacity="0.35"/>
+  </filter>
+</defs>
+<rect width="220" height="220" rx="26" fill="url(#bg)"/>
+<rect width="220" height="220" rx="26" fill="url(#cglow)"/>
+<!-- Ground shadow -->
+<ellipse cx="110" cy="152" rx="56" ry="9" fill="#000" opacity="0.55"/>
+<!-- Board face -->
+<g filter="url(#sh)">
+  <polygon points="110,56 178,84 110,110 42,84" fill="url(#gold)"/>
+  <polygon points="110,56 178,84 148,74 110,66 72,74 42,84" fill="rgba(255,248,180,0.32)"/>
+  <polygon points="110,110 178,84 178,92 110,118" fill="#7A5010"/>
+  <polygon points="110,110 42,84 42,92 110,118" fill="#9A6820"/>
+  <polygon points="110,118 178,92 42,92" fill="#8A5C14"/>
+</g>
+<!-- Stem -->
+<rect x="84" y="110" width="52" height="32" rx="5" fill="#9A7020" filter="url(#sh)"/>
+<rect x="84" y="110" width="52" height="16" rx="5" fill="url(#stem)"/>
+<rect x="84" y="110" width="52" height="5" rx="2" fill="rgba(255,248,160,0.28)"/>
+<!-- Tassel cord -->
+<line x1="178" y1="84" x2="176" y2="126" stroke="#D4AA50" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="178" cy="84" r="5.5" fill="#F5E070" filter="url(#sh)"/>
+<!-- Tassel brush -->
+<rect x="164" y="122" width="20" height="7" rx="3.5" fill="#C8A550"/>
+<line x1="167" y1="128" x2="164" y2="146" stroke="#C8A550" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="173" y1="129" x2="173" y2="148" stroke="#D4B858" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="179" y1="128" x2="182" y2="146" stroke="#B89040" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

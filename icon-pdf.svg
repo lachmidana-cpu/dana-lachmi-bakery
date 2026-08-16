@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#241a06"/>
+    <stop offset="100%" stop-color="#080604"/>
+  </radialGradient>
+  <radialGradient id="cglow" cx="50%" cy="50%" r="45%">
+    <stop offset="0%" stop-color="#C8A550" stop-opacity="0.15"/>
+    <stop offset="100%" stop-color="#C8A550" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="15%" y1="0%" x2="85%" y2="100%">
+    <stop offset="0%" stop-color="#FBF0A0"/>
+    <stop offset="25%" stop-color="#E2B84A"/>
+    <stop offset="60%" stop-color="#9A6C18"/>
+    <stop offset="100%" stop-color="#C8A040"/>
+  </linearGradient>
+  <linearGradient id="page" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#F5E070"/>
+    <stop offset="100%" stop-color="#A07828"/>
+  </linearGradient>
+  <linearGradient id="pageSide" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#9A7820"/>
+    <stop offset="100%" stop-color="#4A3408"/>
+  </linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.9"/>
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#C8A550" flood-opacity="0.35"/>
+  </filter>
+</defs>
+<rect width="220" height="220" rx="26" fill="url(#bg)"/>
+<rect width="220" height="220" rx="26" fill="url(#cglow)"/>
+<!-- Ground shadow -->
+<ellipse cx="110" cy="172" rx="55" ry="7" fill="#000" opacity="0.5"/>
+<!-- Back page (shadow) -->
+<g filter="url(#sh)">
+  <rect x="78" y="44" width="80" height="100" rx="6" fill="#7A5C10" transform="rotate(8,118,94)"/>
+</g>
+<!-- Middle page -->
+<g filter="url(#sh)">
+  <rect x="68" y="46" width="80" height="100" rx="6" fill="#9A7820" transform="rotate(3,108,96)"/>
+</g>
+<!-- Front page -->
+<g filter="url(#sh)">
+  <!-- Page body -->
+  <rect x="58" y="48" width="90" height="118" rx="7" fill="url(#page)"/>
+  <!-- Page highlight -->
+  <rect x="58" y="48" width="90" height="28" rx="7" fill="rgba(255,252,200,0.3)"/>
+  <!-- Fold corner -->
+  <polygon points="124,48 148,48 148,72" fill="#7A5C10"/>
+  <polygon points="124,48 148,72 124,72" fill="url(#pageSide)"/>
+  <polygon points="124,48 124,72 148,72" fill="rgba(255,248,160,0.18)"/>
+</g>
+<!-- Lines on page (text) -->
+<g opacity="0.7">
+  <rect x="68" y="84" width="50" height="5" rx="2.5" fill="#7A5010"/>
+  <rect x="68" y="96" width="64" height="5" rx="2.5" fill="#7A5010"/>
+  <rect x="68" y="108" width="56" height="5" rx="2.5" fill="#7A5010"/>
+  <rect x="68" y="120" width="60" height="5" rx="2.5" fill="#7A5010"/>
+  <rect x="68" y="132" width="44" height="5" rx="2.5" fill="#7A5010"/>
+</g>
+<!-- Pencil -->
+<g filter="url(#sh)" transform="rotate(-35, 160, 160)">
+  <rect x="148" y="120" width="14" height="54" rx="3" fill="url(#gold)"/>
+  <rect x="148" y="120" width="14" height="10" rx="3" fill="rgba(255,248,160,0.4)"/>
+  <polygon points="148,174 162,174 155,190" fill="#D4A840"/>
+  <polygon points="150,174 160,174 155,186" fill="#F5E070" opacity="0.8"/>
+  <!-- Eraser -->
+  <rect x="148" y="116" width="14" height="8" rx="3" fill="#C09040"/>
+  <rect x="149" y="117" width="12" height="4" rx="2" fill="rgba(255,248,160,0.35)"/>
+</g>
+</svg>

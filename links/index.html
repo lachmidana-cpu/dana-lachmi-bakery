@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="כל הסדנאות של דנה לחמי במקום אחד. עוגת השוקולד המושלמת, קראמבל קוקיז מטורפות ועוגות שמרים של קונדיטוריה.">
+  <title>דנה לחמי | כל הסדנאות</title>
+  <meta property="og:title" content="דנה לחמי | כל הסדנאות">
+  <meta property="og:description" content="כל הסדנאות של דנה לחמי במקום אחד.">
+  <meta property="og:image" content="https://lp.dana-lachmi.co.il/crumbl-cookies/dana-circle-v2.webp">
+  <meta property="og:url" content="https://lp.dana-lachmi.co.il/links/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-heart-v1.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-heart-v1-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:       #080808;
+      --bg2:      #101010;
+      --bg3:      #181818;
+      --cream:    #EDE3CE;
+      --cream-dim:#A8997C;
+      --gold:     #C8A55A;
+      --gold-br:  #E8C87C;
+      --gold-dk:  #8A6C30;
+      --white:    #F8F5F0;
+      --muted:    #504840;
+      --border:   rgba(200,165,90,.18);
+      --borderlt: rgba(240,230,208,.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      direction: rtl;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 90% 40% at 50% -5%, rgba(200,165,90,.10), transparent 70%);
+      background-repeat: no-repeat;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 44px 18px 40px;
+    }
+
+    /* ── PROFILE ── */
+    .profile { text-align: center; animation: rise .6s ease both; }
+    .avatar-ring {
+      width: 182px; height: 182px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold-br), var(--gold), var(--gold-br), var(--gold-dk));
+      background-size: 200% auto;
+      animation: shimmer 6s linear infinite;
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg);
+    }
+    .profile h1 {
+      font-size: 28px; font-weight: 900; color: var(--white);
+      letter-spacing: .5px;
+    }
+    .profile .role {
+      font-size: 15px; color: var(--cream-dim);
+      max-width: 380px; margin: 8px auto 0;
+      line-height: 1.7;
+    }
+    .profile .role strong { color: var(--white); font-weight: 800; }
+    .gold-text {
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold-br), var(--gold), var(--gold-br));
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 5s linear infinite;
+    }
+    .divider {
+      width: 52px; height: 3px;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold-br));
+      border-radius: 2px;
+      margin: 24px auto 0;
+    }
+
+    /* ── CARDS ── */
+    .links { margin-top: 30px; display: grid; gap: 14px; }
+    .card {
+      display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(160deg, var(--bg3), var(--bg2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      animation: rise .6s ease both;
+    }
+    .card:nth-child(1) { animation-delay: .1s; }
+    .card:nth-child(2) { animation-delay: .2s; }
+    .card:nth-child(3) { animation-delay: .3s; }
+    .card:hover, .card:active {
+      transform: translateY(-3px);
+      border-color: rgba(200,165,90,.45);
+      box-shadow: 0 10px 34px rgba(200,165,90,.14);
+    }
+    .card-img {
+      flex-shrink: 0;
+      width: 92px; height: 92px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--borderlt);
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { flex: 1; min-width: 0; }
+    .card-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold));
+      color: var(--bg);
+      font-size: 11px; font-weight: 800;
+      padding: 1px 10px; border-radius: 100px;
+      margin-bottom: 5px;
+    }
+    .card-title {
+      font-size: 17px; font-weight: 800; color: var(--white);
+      line-height: 1.3;
+    }
+    .card-sub {
+      font-size: 13px; color: var(--cream-dim);
+      line-height: 1.5; margin-top: 3px;
+    }
+    .card-arrow {
+      flex-shrink: 0;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 18px; font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+    .card:hover .card-arrow {
+      background: var(--gold); color: var(--bg);
+    }
+    @media(min-width:480px){
+      .card { padding: 14px; gap: 16px; }
+      .card-img { width: 104px; height: 104px; }
+      .card-title { font-size: 19px; }
+      .card-sub { font-size: 14px; }
+    }
+
+    /* ── SOCIAL ── */
+    .social {
+      margin-top: 34px;
+      display: flex; justify-content: center; gap: 16px;
+      animation: rise .6s ease .4s both;
+    }
+    .social a {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .social a svg { width: 23px; height: 23px; fill: var(--gold); transition: fill .2s ease; }
+    .social a:hover {
+      transform: translateY(-3px);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .social a:hover svg { fill: var(--bg); }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 34px;
+      text-align: center;
+      animation: rise .6s ease .5s both;
+    }
+    .footer-sig { font-size: 15px; color: var(--cream-dim); }
+    .footer-sig span { color: var(--gold); font-weight: 700; }
+    .footer-links {
+      margin-top: 14px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px;
+      font-size: 12px;
+    }
+    .footer-links a { color: var(--muted); transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { margin-top: 12px; font-size: 11px; color: var(--muted); }
+  </style>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xmy4ba1ikd");
+    </script>
+</head>
+<body>
+
+<main class="page">
+
+  <!-- ═══ PROFILE ═══ -->
+  <header class="profile">
+    <div class="avatar-ring">
+      <img src="/crumbl-cookies/dana-circle-v2.webp" alt="דנה לחמי" width="182" height="182" fetchpriority="high">
+    </div>
+    <h1>דנה לחמי</h1>
+    <p class="role">
+      אחרי <strong>10 שנות קונדיטוריה</strong>,
+      <br>
+      אני כאן כדי <span class="gold-text">לקצר לך את הדרך</span>.
+      <br>
+      מלמדת אותך לאפות <strong>ברמה של קונדיטוריה</strong>,
+      <br>
+      אפילו מהמטבח הביתי שלך.
+    </p>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ═══ WORKSHOP LINKS ═══ -->
+  <nav class="links" aria-label="הסדנאות שלי">
+
+    <a class="card" href="https://lp.dana-lachmi.co.il/chocolate-cake.html">
+      <div class="card-img">
+        <img src="/cake-hero-mob.webp" alt="עוגת השוקולד המושלמת" loading="eager" width="92" height="92">
+      </div>
+      <div class="card-body">
+        <div class="card-title">עוגת השוקולד המושלמת</div>
+        <div class="card-sub">
+          העוגה הכי רכה שהכנת אי פעם,<br>
+          בתנור הביתי שלך.
+        </div>
+      </div>
+      <div class="card-arrow">&#8592;</div>
+    </a>
+
+    <a class="card" href="https://lp.dana-lachmi.co.il/crumbl-cookies/">
+      <div class="card-img">
+        <img src="/crumbl-cookies/collage-1-v2.webp" alt="קראמבל קוקיז מטורפות" loading="lazy" width="92" height="92">
+      </div>
+      <div class="card-body">
+        <div class="card-title">קראמבל קוקיז מטורפות</div>
+        <div class="card-sub">
+          עוגיות ענקיות ומושחתות כמו בחו"ל,
+          <br>
+          מהתנור הרגיל שלך.
+        </div>
+      </div>
+      <div class="card-arrow">&#8592;</div>
+    </a>
+
+    <a class="card" href="https://lp.dana-lachmi.co.il/BABKA/">
+      <div class="card-img">
+        <img src="/BABKA/flavor-cinnamon-v2.webp" alt="עוגות שמרים של קונדיטוריה" loading="lazy" width="92" height="92">
+      </div>
+      <div class="card-body">
+        <span class="card-tag">חדש</span>
+        <div class="card-title">עוגות שמרים של קונדיטוריה</div>
+        <div class="card-sub">
+          בצק אוורירי שנקרע לחוטים,
+          <br>
+          בשלושה טעמים מטורפים.
+        </div>
+      </div>
+      <div class="card-arrow">&#8592;</div>
+    </a>
+
+  </nav>
+
+  <!-- ═══ SOCIAL ═══ -->
+  <div class="social">
+    <a href="https://www.instagram.com/dana_lachmi/" target="_blank" rel="noopener" aria-label="אינסטגרם">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://wa.me/message/47PWY2UP5EUMJ1" target="_blank" rel="noopener" aria-label="וואטסאפ">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297a11.815 11.815 0 00-8.413-3.488c-6.627 0-12.02 5.392-12.023 12.02 0 2.12.554 4.189 1.607 6.012l-1.708 6.24 6.383-1.675a12.01 12.01 0 005.741 1.463h.005c6.626 0 12.02-5.393 12.023-12.02a11.95 11.95 0 00-3.615-8.552"/></svg>
+    </a>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-sig">אוהבת המון, <span>דנה</span> &hearts;</div>
+    <div class="footer-links">
+      <a href="https://dana-lachmi.co.il/תקנון/" target="_blank">תקנון ומדיניות פרטיות</a>
+      <a href="/accessibility.html">הצהרת נגישות</a>
+      <a href="mailto:lachmidana@gmail.com">צרי קשר</a>
+    </div>
+    <div class="footer-copy">© 2026 דנה לחמי, Bakery House. כל הזכויות שמורות.</div>
+  </footer>
+
+</main>
+
+<!-- ═══ META PIXEL ═══ -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1608324479735138');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1608324479735138&ev=PageView&noscript=1"/></noscript>
+
+</body>
+</html>

@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="שלב 2 מתוך 3: סיימי את ההזמנה שלך. הגישה לסדנת עוגות השמרים בדרך אלייך למייל.">
+  <title>שלב 2 מתוך 3: סיימי את ההזמנה שלך | דנה לחמי</title>
+
+  <!-- תצוגה מקדימה בוואטסאפ / פייסבוק -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="דנה לחמי">
+  <meta property="og:url" content="https://lp.dana-lachmi.co.il/BABKA/thank-you-2.html">
+  <meta property="og:title" content="סיימי את ההזמנה שלך">
+  <meta property="og:description" content="הגישה המלאה לסדנה בדרך אלייך למייל.">
+  <meta property="og:image" content="https://lp.dana-lachmi.co.il/BABKA/og-babka-v1.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-heart-v1.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-heart-v1-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    :root {
+      --bg:        #FAF4EC;
+      --bg2:       #F3E9DC;
+      --bg3:       #FFFFFF;
+      --cream:     #332014;
+      --cream-dim: #6E5647;
+      --gold:      #B97F45;
+      --gold-br:   #D9A468;
+      --gold-dk:   #8A5A2E;
+      --white:     #2E1B12;
+      --muted:     #9B8474;
+      --green:     #3F7D5E;
+      --border:    rgba(92,51,32,.16);
+      --borderlt:  rgba(92,51,32,.10);
+      --choco:     #5C3320;
+      --choco2:    #7A4527;
+      --btn-text:  #FFF6EA;
+      --letter-bg: #805E46;
+      --red:       #B4442F;
+      /* אדום סכנה, לא בורדו */
+      --alert:     #FF1200;
+      --alert-dk:  #E60000;
+      --alert-bg:  #FFECEA;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+
+    /* חלוקת שורות: מונע מילה בודדת או סימן פיסוק שנופלים לשורה משלהם */
+    p, li, .ws-why, .note, .bridge-body { text-wrap: pretty; }
+    h1, h2, h3, h4, .title, .bridge-head, .note-shout, .note-boom,
+    .bundle-name, .ws-name, .oto-once, .red-shout, .kicker { text-wrap: balance; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    @keyframes pop-in {
+      0%   { opacity: 0; transform: scale(.86) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes fade-up {
+      0%   { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float-arr {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+    @keyframes btn-breathe {
+      0%, 100% { transform: translateY(0)    scale(1); }
+      50%      { transform: translateY(-2px) scale(1.018); }
+    }
+    @keyframes price-pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+    @keyframes bar-fill {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+    @media(min-width:480px){ .wrap { padding: 0 24px; } }
+    section { padding: 30px 0; }
+    @media(min-width:768px){ section { padding: 46px 0; } }
+
+    .title {
+      font-size: clamp(24px, 5vw, 42px); font-weight: 900;
+      color: var(--white); line-height: 1.2; margin-bottom: 16px; text-align: center;
+    }
+    /* הכותרות בחום, לא בזהב */
+    .gold-text {
+      background: linear-gradient(135deg, #4A2717, #7A4527, #5C3320, #7A4527, #4A2717);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 7s linear infinite;
+    }
+    .lead {
+      font-size: 16px; color: var(--cream-dim); line-height: 1.85; text-align: center;
+    }
+    @media(min-width:768px){ .lead { font-size: 18px; } }
+
+    /* ── פס ההתקדמות העליון ── */
+    .ubar {
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0 15px;
+      box-shadow: 0 2px 14px rgba(92,51,32,.07);
+    }
+    @media(min-width:600px){ .ubar { padding: 18px 0 19px; } }
+    .ubar .wrap { max-width: 620px; }
+    .ubar-step {
+      text-align: center; margin-bottom: 9px;
+      font-size: 13.5px; font-weight: 700; color: var(--cream-dim); letter-spacing: .2px;
+    }
+    .ubar-step b { color: var(--choco); font-weight: 900; }
+    @media(min-width:600px){ .ubar-step { font-size: 15px; } }
+    .ubar-track {
+      position: relative; height: 26px; border-radius: 100px; overflow: hidden;
+      background: var(--bg2); border: 1px solid var(--borderlt);
+    }
+    @media(min-width:600px){ .ubar-track { height: 30px; } }
+    /* המילוי מתחיל מימין ומתקדם שמאלה, בכיוון הקריאה */
+    .ubar-fill {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 55%;
+      background: linear-gradient(270deg, var(--choco), var(--choco2), #8B5533);
+      border-radius: 100px;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,.2), inset 0 2px 0 rgba(255,242,220,.3);
+      transition: width 5.5s cubic-bezier(.28,.72,.24,1);
+    }
+    .ubar-pct {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 900; color: var(--btn-text);
+      font-variant-numeric: tabular-nums; direction: ltr;
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+    }
+    @media(min-width:600px){ .ubar-pct { font-size: 17px; } }
+    .ubar-cta {
+      margin-top: 9px; text-align: center;
+      font-size: 15px; font-weight: 900; color: var(--choco);
+      letter-spacing: .2px;
+    }
+    .ubar-cta i {
+      font-style: normal; font-weight: 300; color: var(--cream-dim);
+    }
+    @media(min-width:600px){ .ubar-cta { font-size: 17px; } }
+
+    /* ── חיווי המייל ── */
+    .email-notice {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 18px;
+      max-width: 440px; margin: 22px auto 0;
+      font-size: 13.5px; color: var(--cream-dim); line-height: 1.55; text-align: center;
+      box-shadow: 0 4px 14px rgba(92,51,32,.06);
+    }
+    .email-notice svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+
+    /* ── LETTER (הסיפור האישי, רקע חום בהיר) ── */
+    .letter-sec { background: var(--bg2); border-top: 1px solid var(--borderlt); }
+    .letter-sec-top { padding-top: 26px; }
+    @media(min-width:768px){ .letter-sec-top { padding-top: 36px; } }
+    .letter-card {
+      position: relative;
+      background: var(--letter-bg);
+      border-radius: 14px; padding: 30px 22px 32px;
+      box-shadow: 0 18px 46px rgba(92,51,32,.22);
+      color: #FCF7EF;
+      max-width: 640px; margin: 0 auto;
+    }
+    @media(min-width:600px){ .letter-card { padding: 40px 48px 44px; } }
+    /* שורות עדינות של נייר מכתבים, כמעט לא נראות */
+    .letter-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      pointer-events: none;
+      background: repeating-linear-gradient(180deg,
+        rgba(255,255,255,.035) 0 1px, transparent 1px 34px);
+    }
+    .letter-card > * { position: relative; z-index: 1; }
+
+    .letter-photo { text-align: center; margin-bottom: 22px; }
+    .letter-photo img {
+      width: 104px; height: 104px; border-radius: 50%;
+      display: inline-block; object-fit: cover;
+      border: 3px solid rgba(240,203,150,.6);
+      box-shadow: 0 8px 22px rgba(0,0,0,.22);
+    }
+    @media(min-width:600px){ .letter-photo img { width: 118px; height: 118px; } }
+
+    .letter-meta {
+      display: flex; flex-direction: column; gap: 7px;
+      padding-bottom: 18px; margin-bottom: 24px;
+      border-bottom: 1px solid rgba(252,247,239,.25);
+      font-size: 14.5px;
+    }
+    .letter-meta > div { display: flex; align-items: baseline; gap: 10px; }
+    .letter-meta i {
+      flex-shrink: 0; min-width: 52px;
+      font-style: normal; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.6px; color: rgba(252,247,239,.6);
+    }
+    .letter-meta b { color: #FFFFFF; font-weight: 800; }
+    .letter-head {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 22px;
+    }
+    .letter-head img {
+      width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid rgba(240,203,150,.55);
+    }
+    .letter-head-txt { font-size: 15px; line-height: 1.5; color: rgba(252,247,239,.9); }
+    .letter-head-txt b { display: block; color: #FFFFFF; font-size: 19px; font-weight: 900; }
+    .letter-boom { font-size: 21px !important; font-weight: 700; line-height: 1.5 !important; }
+    .letter-boom strong { font-size: 26px; }
+    @media(min-width:600px){ .letter-boom { font-size: 23px !important; } .letter-boom strong { font-size: 30px; } }
+    .letter-card p { font-size: 16px; line-height: 1.9; margin-bottom: 30px; }
+    .letter-last { margin-bottom: 0 !important; font-size: 19px !important; font-weight: 800; color: #FFFFFF; }
+    @media(min-width:600px){ .letter-card p { font-size: 17.5px; } }
+    .letter-card p:last-of-type { margin-bottom: 0; }
+    .letter-card strong { color: #FFFFFF; font-weight: 800; }
+    .letter-quote {
+      border-right: 3px solid #F0CB96;
+      padding: 4px 16px 4px 0; margin: 22px 0;
+      font-size: 16px; font-style: normal; color: #FFEFD9; line-height: 1.85;
+    }
+    @media(min-width:600px){ .letter-quote { font-size: 17.5px; } }
+    .letter-sign {
+      margin-top: 30px; padding-top: 22px;
+      border-top: 1px solid rgba(252,247,239,.25);
+      font-size: 16px; font-weight: 700; color: rgba(252,247,239,.9); line-height: 1.6;
+    }
+    .letter-sign span {
+      display: block; margin-top: 2px;
+      font-size: 34px; font-weight: 900; color: #F0CB96; line-height: 1.15;
+    }
+    @media(min-width:600px){ .letter-sign span { font-size: 40px; } }
+    .letter-sign em {
+      display: block; margin-top: 6px;
+      font-style: normal; font-size: 13.5px; font-weight: 600;
+      color: rgba(252,247,239,.75); line-height: 1.55;
+    }
+
+    /* ── STEPS ── */
+    .steps-sec { background: var(--bg); }
+    .steps-list { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+    .step-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 20px 20px 20px;
+      display: flex; gap: 16px; align-items: flex-start;
+      box-shadow: 0 6px 20px rgba(92,51,32,.06);
+    }
+    @media(min-width:600px){ .step-card { padding: 24px 26px; gap: 20px; } }
+    .step-num {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--choco), var(--choco2));
+      color: var(--btn-text); font-size: 19px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; line-height: 1;
+      box-shadow: 0 4px 12px rgba(92,51,32,.28);
+    }
+    .step-body h3 { font-size: 18px; font-weight: 900; color: var(--white); margin-bottom: 7px; line-height: 1.3; }
+    @media(min-width:600px){ .step-body h3 { font-size: 20px; } }
+    .step-body p { font-size: 15px; color: var(--cream-dim); line-height: 1.8; }
+    @media(min-width:600px){ .step-body p { font-size: 16px; } }
+
+    /* ── SOCIAL PROOF STRIP ── */
+    .proof-strip {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px 20px; text-align: center;
+      margin-top: 26px; box-shadow: 0 6px 20px rgba(92,51,32,.06);
+    }
+    .proof-num {
+      font-size: clamp(38px, 9vw, 54px); font-weight: 900; line-height: 1;
+      display: inline-block;
+    }
+    .proof-txt { font-size: 15px; color: var(--cream-dim); line-height: 1.8; margin-top: 10px; }
+    .proof-txt strong { color: var(--cream); }
+
+    /* ── PIVOT ── */
+    .pivot-sec { background: var(--bg2); border-top: 1px solid var(--borderlt); }
+    .pivot-body {
+      font-size: 17px; color: var(--cream-dim); line-height: 1.95; text-align: center;
+      max-width: 560px; margin: 0 auto;
+    }
+    @media(min-width:768px){ .pivot-body { font-size: 18.5px; } }
+    .pivot-body p { margin-bottom: 20px; }
+    .pivot-body p:last-child { margin-bottom: 0; }
+    .pivot-body strong { color: var(--white); font-weight: 800; }
+    .pivot-hr {
+      width: 52px; height: 3px; margin: 0 auto 24px;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold-br));
+      border-radius: 2px;
+    }
+    .pivot-arrow {
+      display: block; text-align: center; color: var(--gold);
+      font-size: 26px; margin-top: 24px; animation: float-arr 2s ease-in-out infinite;
+    }
+
+    /* ── OTO ── */
+    .oto-sec { background: var(--bg); }
+    .oto-box {
+      background: var(--bg3);
+      border: 1px solid rgba(185,127,69,.35);
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 22px 60px rgba(92,51,32,.16), 0 0 0 1px rgba(185,127,69,.06);
+    }
+    .oto-top {
+      background: linear-gradient(135deg, var(--choco), var(--choco2));
+      padding: 14px 20px; text-align: center;
+      font-size: 14px; font-weight: 900; color: var(--btn-text); letter-spacing: .4px;
+    }
+    @media(min-width:600px){ .oto-top { font-size: 15.5px; } }
+    .oto-body { padding: 26px 20px 30px; }
+    @media(min-width:600px){ .oto-body { padding: 36px 38px 40px; } }
+
+    .oto-intro {
+      font-size: 16px; color: var(--cream-dim); line-height: 1.9;
+      text-align: center; margin-bottom: 34px;
+    }
+    @media(min-width:768px){ .oto-intro { font-size: 17.5px; } }
+    .oto-intro strong { color: var(--cream); font-weight: 800; }
+
+    .oto-name {
+      text-align: center; margin-bottom: 8px; line-height: 1.25;
+    }
+    .oto-name .small {
+      display: block; font-size: clamp(16px, 3.2vw, 21px);
+      font-weight: 700; color: var(--cream-dim); margin-bottom: 4px;
+    }
+    .oto-name .big {
+      display: block; font-size: clamp(28px, 7vw, 46px); font-weight: 900;
+    }
+    .oto-tag {
+      text-align: center; font-size: 15.5px; color: var(--cream-dim);
+      line-height: 1.85; margin-bottom: 24px;
+    }
+
+    .oto-img {
+      width: 100%; border-radius: 16px; overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: 0 16px 40px rgba(92,51,32,.2), 0 0 0 1px rgba(146,95,50,.12);
+    }
+    .oto-img img { width: 100%; height: auto; }
+
+    .oto-learn {
+      background: var(--bg2); border: 1px solid var(--borderlt);
+      border-radius: 14px; padding: 20px 18px; margin-bottom: 24px;
+    }
+    @media(min-width:600px){ .oto-learn { padding: 24px 26px; } }
+    .oto-learn-title {
+      font-size: 17px; font-weight: 900; color: var(--white);
+      text-align: center; margin-bottom: 16px;
+    }
+    .oto-learn ul { list-style: none; }
+    .oto-learn li {
+      display: flex; gap: 11px; align-items: flex-start;
+      font-size: 15px; color: var(--cream); line-height: 1.7;
+      padding: 9px 0; border-bottom: 1px solid var(--borderlt);
+    }
+    @media(min-width:600px){ .oto-learn li { font-size: 16px; } }
+    .oto-learn li:last-child { border-bottom: none; }
+    .oto-learn li svg { width: 19px; height: 19px; flex-shrink: 0; margin-top: 3px; color: var(--green); }
+
+    .oto-outside {
+      text-align: center; font-size: 15.5px; color: var(--cream-dim);
+      line-height: 1.8; margin-bottom: 24px;
+    }
+    .oto-outside strong { color: var(--white); font-weight: 800; }
+
+    /* טיימר */
+    .oto-timer {
+      background: var(--bg2); border: 1px solid rgba(185,127,69,.28);
+      border-radius: 14px; padding: 16px 20px; text-align: center; margin-bottom: 26px;
+    }
+    .oto-timer-label { font-size: 13px; color: var(--cream-dim); margin-bottom: 10px; font-weight: 700; letter-spacing: .5px; }
+    .oto-timer-row { display: flex; justify-content: center; gap: 8px; direction: ltr; align-items: flex-start; }
+    .oto-tunit { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .oto-tdig {
+      font-size: clamp(28px, 7vw, 40px); font-weight: 900; color: var(--white);
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; min-width: 54px;
+      text-align: center; line-height: 1; font-variant-numeric: tabular-nums;
+      box-shadow: 0 3px 10px rgba(92,51,32,.08);
+    }
+    .oto-tdig.urgent { color: var(--red); border-color: rgba(180,68,47,.4); }
+    .oto-tlab { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .8px; }
+    .oto-tsep { font-size: clamp(24px,6vw,34px); font-weight: 900; color: var(--gold); line-height: 1.35; padding-top: 4px; }
+
+    /* מחיר */
+    .oto-price-wrap { text-align: center; margin-bottom: 22px; }
+    .oto-price-pre { font-size: 15px; font-weight: 700; color: var(--cream-dim); margin-bottom: 8px; }
+    .oto-price-now { font-size: clamp(52px, 13vw, 72px); font-weight: 900; color: var(--choco); line-height: 1; display: inline-block; }
+    .oto-price-cur { font-size: clamp(24px, 6vw, 32px); font-weight: 900; color: var(--choco); }
+    .oto-price-orig { font-size: 19px; color: var(--muted); text-decoration: line-through; margin-top: 6px; }
+    .oto-save {
+      display: inline-block; margin-top: 12px;
+      background: rgba(63,125,94,.12); border: 1px solid rgba(63,125,94,.32);
+      color: var(--green); font-size: 14px; font-weight: 800;
+      padding: 7px 20px; border-radius: 100px;
+    }
+
+    /* כפתורים */
+    .oto-yes {
+      display: block; width: 100%; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--choco), var(--choco2), #8B5533, var(--choco2), var(--choco));
+      background-size: 300% auto; animation: shimmer 5s linear infinite;
+      color: var(--btn-text); font-size: clamp(16px,3.6vw,20px); font-weight: 900;
+      padding: 18px 22px; border-radius: 14px; border: none; cursor: pointer;
+      font-family: 'Heebo', sans-serif; text-decoration: none;
+      text-align: center; line-height: 1.4; margin-bottom: 14px;
+    }
+    .oto-no {
+      display: block; width: 100%; text-align: center; padding: 12px;
+      font-size: 13.5px; color: var(--muted); cursor: pointer;
+      transition: color .2s; text-decoration: underline; text-underline-offset: 3px;
+      background: none; border: none; font-family: 'Heebo', sans-serif;
+    }
+    .oto-no:hover { color: var(--cream-dim); }
+
+    /* ── 3D BUTTON DEPTH ── */
+    .oto-yes {
+      box-shadow:
+        0 7px 0 0 #34200F,
+        0 9px 3px 0 rgba(52,32,15,.45),
+        0 18px 34px rgba(58,33,19,.4),
+        inset 0 2px 0 rgba(255,242,220,.45),
+        inset 0 -5px 12px rgba(0,0,0,.34);
+      transition: transform .12s ease, box-shadow .12s ease;
+      text-shadow: 0 1px 3px rgba(0,0,0,.45);
+      animation: btn-breathe 2.6s ease-in-out infinite;
+    }
+    .oto-yes::before {
+      content: ''; position: absolute; inset: 0;
+      pointer-events: none; z-index: 1;
+      background: linear-gradient(180deg,
+        rgba(255,246,234,.22) 0%,
+        rgba(255,246,234,.10) 26%,
+        rgba(255,246,234,.03) 42%,
+        rgba(255,246,234,0)   58%);
+      border-radius: inherit;
+    }
+    .oto-yes:hover {
+      animation: none; transform: translateY(3px);
+      box-shadow:
+        0 4px 0 0 #34200F,
+        0 6px 3px 0 rgba(52,32,15,.45),
+        0 12px 22px rgba(58,33,19,.36),
+        inset 0 2px 0 rgba(255,242,220,.45),
+        inset 0 -5px 12px rgba(0,0,0,.34);
+    }
+    .oto-yes:active {
+      animation: none; transform: translateY(7px);
+      box-shadow:
+        0 0 0 0 #34200F,
+        0 2px 6px rgba(58,33,19,.34),
+        inset 0 3px 12px rgba(0,0,0,.4);
+    }
+
+    /* ── המשך המכתב על רקע בהיר ── */
+    .note-sec { background: var(--bg); }
+    .note {
+      max-width: 640px; margin: 0 auto;
+      font-size: 17px; color: var(--cream); line-height: 1.95; text-align: center;
+    }
+    @media(min-width:768px){ .note { font-size: 18.5px; } }
+    .note p { margin-bottom: 34px; }
+    @media(min-width:768px){ .note p { margin-bottom: 40px; } }
+    .note p:last-child { margin-bottom: 0; }
+    .note strong { color: var(--white); font-weight: 900; }
+    .note-shout {
+      font-size: clamp(22px, 5.2vw, 32px) !important; font-weight: 900;
+      color: var(--white); line-height: 1.35;
+    }
+    .note-boom {
+      font-size: clamp(34px, 9vw, 56px) !important; font-weight: 900;
+      line-height: 1.15; margin-bottom: 34px !important;
+    }
+    .note-boom strong {
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold-br), var(--gold), var(--gold-br));
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── המספרים ── */
+    .nums-sec { background: var(--bg); }
+    .nums-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 26px; }
+    @media(min-width:700px){ .nums-grid { grid-template-columns: repeat(3,1fr); gap: 16px; } }
+    .num-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 20px; text-align: center;
+      box-shadow: 0 6px 20px rgba(92,51,32,.06);
+    }
+    .num-big {
+      font-size: clamp(40px, 10vw, 56px); font-weight: 900;
+      color: var(--choco); line-height: 1; margin-bottom: 10px;
+      direction: ltr; /* אחרת האחוז קופץ לצד השני */
+    }
+    .num-card p { font-size: 15px; color: var(--cream-dim); line-height: 1.75; }
+
+    /* ── הגשר להצעה ── */
+    .bridge-sec { background: var(--bg2); border-top: 1px solid var(--borderlt); }
+    .bridge-body {
+      font-size: 17px; color: var(--cream-dim); line-height: 1.95;
+      text-align: center; max-width: 580px; margin: 0 auto;
+    }
+    @media(min-width:768px){ .bridge-body { font-size: 18.5px; } }
+    .bridge-body p { margin-bottom: 34px; }
+    .bridge-body p:last-child { margin-bottom: 0; }
+    .bridge-body strong { color: var(--white); font-weight: 800; }
+    .bridge-head {
+      text-align: center; margin: 30px 0 26px;
+      font-size: clamp(27px, 6.2vw, 46px); font-weight: 900;
+      color: var(--white); line-height: 1.22;
+    }
+    .red-shout {
+      max-width: 580px; margin: 32px auto;
+      text-align: center; color: var(--alert-dk);
+      font-size: clamp(20px, 5vw, 29px); font-weight: 900; line-height: 1.4;
+      background: var(--alert-bg); border: 2px solid var(--alert);
+      border-radius: 14px; padding: 22px 20px;
+      box-shadow: 0 8px 26px rgba(225,25,0,.16);
+    }
+    .bundle-name {
+      text-align: center; margin-top: 28px;
+      font-size: clamp(32px, 8.5vw, 60px); font-weight: 900; line-height: 1.15;
+    }
+
+    /* ── כרטיס סדנה בתוך ההצעה ── */
+    .ws-card {
+      background: var(--bg2); border: 2px solid var(--border);
+      border-radius: 18px; overflow: hidden; margin-bottom: 0;
+      box-shadow: 0 8px 24px rgba(92,51,32,.08);
+    }
+    .ws-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; background: var(--bg3); }
+    .ws-img img { width: 100%; height: 100%; object-fit: cover; }
+    .ws-body { padding: 22px 18px 26px; }
+    @media(min-width:600px){ .ws-body { padding: 26px 28px 28px; } }
+    .ws-idx {
+      display: inline-block; background: rgba(185,127,69,.14);
+      border: 1px solid rgba(185,127,69,.32); color: var(--gold-dk);
+      font-size: 12px; font-weight: 900; letter-spacing: 1px;
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 12px;
+    }
+    .ws-name {
+      font-size: clamp(23px, 5.6vw, 34px); font-weight: 900;
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .ws-why { font-size: 15.5px; color: var(--cream-dim); line-height: 1.9; margin-bottom: 26px; }
+    @media(min-width:600px){ .ws-why { font-size: 16.5px; } }
+    .ws-why strong { color: var(--cream); font-weight: 800; }
+    .ws-learn-title { font-size: 14px; font-weight: 900; color: var(--white); margin-bottom: 10px; }
+    .ws-card ul { list-style: none; }
+    .ws-card li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 15px; color: var(--cream); line-height: 1.7;
+      padding: 8px 0; border-bottom: 1px solid var(--borderlt);
+    }
+    .ws-card li:last-child { border-bottom: none; }
+    .ws-card li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; color: var(--green); }
+    .ws-val {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border);
+      font-size: 15px; color: var(--cream-dim); font-weight: 700;
+    }
+    .ws-val b { font-size: 21px; font-weight: 900; color: var(--gold-dk); }
+
+    /* מוקאפ המכשירים, על אותו רקע של שאר הכרטיס */
+    .ws-mock { background: transparent; padding: 20px 16px 0; }
+    .ws-mock img { width: 100%; max-width: 380px; margin: 0 auto; height: auto; }
+
+    /* סימן + בין התוכניות */
+    .ws-plus {
+      text-align: center; font-size: 46px; font-weight: 900;
+      color: var(--choco); line-height: 1;
+      margin: 4px 0 18px; opacity: .55;
+    }
+    @media(min-width:600px){ .ws-plus { font-size: 56px; } }
+
+    /* שורת הפתיחה של ההצעה */
+    .offer-lead {
+      text-align: center; margin-bottom: 26px;
+      font-size: clamp(17px, 4.2vw, 23px); font-weight: 900;
+      color: var(--white); line-height: 1.45;
+    }
+
+    /* המחיר בחוץ: טקסט חשוף, בלי מסגרת */
+    .ws-out {
+      margin-top: 22px; text-align: center;
+      font-size: 15.5px; font-weight: 800; color: var(--alert-dk); line-height: 1.5;
+    }
+    @media(min-width:600px){ .ws-out { font-size: 17px; } }
+    .ws-out b {
+      display: block; margin-top: 4px;
+      font-size: clamp(30px, 7.5vw, 42px); font-weight: 900;
+      white-space: nowrap; color: var(--alert); line-height: 1.1;
+    }
+
+    .total-out {
+      text-align: center; margin: 30px 0 20px;
+      font-size: clamp(17px, 4.2vw, 22px); font-weight: 800;
+      color: var(--white); line-height: 1.5;
+    }
+    .total-out b {
+      display: block; margin-top: 8px;
+      font-size: clamp(40px, 11vw, 62px); font-weight: 900; color: var(--alert); line-height: 1.1;
+    }
+    .oto-once {
+      text-align: center; font-size: clamp(18px, 4.4vw, 25px); font-weight: 900;
+      color: var(--white); line-height: 1.4; margin-bottom: 22px;
+    }
+    @keyframes warn-flash {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225,25,0,.34); }
+      50%      { box-shadow: 0 0 0 10px rgba(225,25,0,0); }
+    }
+    .red-warn {
+      display: flex; align-items: center; justify-content: center; gap: 11px;
+      text-align: center; font-size: 15.5px; font-weight: 900; color: var(--alert-dk);
+      line-height: 1.65; margin-bottom: 26px;
+      background: var(--alert-bg); border: 2px solid var(--alert);
+      border-radius: 12px; padding: 16px 18px;
+      animation: warn-flash 2.4s ease-out infinite;
+    }
+    @media(min-width:600px){ .red-warn { font-size: 17px; } }
+    .red-warn svg { width: 26px; height: 26px; flex-shrink: 0; color: var(--alert); }
+
+    /* ── BONUSES ── */
+    .bonus-head {
+      text-align: center; margin: 34px 0 22px;
+      padding-top: 30px; border-top: 1px dashed var(--border);
+    }
+    .bonus-head .kicker {
+      font-size: clamp(20px, 4.6vw, 30px); font-weight: 900; color: var(--white); line-height: 1.3;
+    }
+    .bonus-head p { font-size: 15.5px; color: var(--cream-dim); line-height: 1.85; margin-top: 12px; }
+    .bonus-list { display: flex; flex-direction: column; gap: 14px; }
+    .bonus-card {
+      background: var(--bg2); border: 1px solid var(--borderlt);
+      border-radius: 16px; padding: 20px 18px;
+    }
+    @media(min-width:600px){ .bonus-card { padding: 22px 24px; } }
+    .bonus-num {
+      display: inline-block; background: rgba(185,127,69,.14);
+      border: 1px solid rgba(185,127,69,.32); color: var(--gold-dk);
+      font-size: 12px; font-weight: 900; letter-spacing: 1px;
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 12px;
+    }
+    .bonus-card h4 { font-size: 17.5px; font-weight: 900; color: var(--white); margin-bottom: 9px; line-height: 1.35; }
+    @media(min-width:600px){ .bonus-card h4 { font-size: 19px; } }
+    .bonus-card p { font-size: 15px; color: var(--cream-dim); line-height: 1.9; }
+    .bonus-val {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--borderlt);
+    }
+    .bonus-val .was { font-size: 16px; color: var(--muted); font-weight: 800; }
+    .bonus-val .was s { text-decoration: line-through; text-decoration-thickness: 2px; }
+    /* רשימת הטעמים של בונוס 2 */
+    .flavor-row {
+      margin-top: 10px; font-weight: 700; color: var(--cream) !important;
+      line-height: 2; unicode-bidi: isolate;
+    }
+    .bonus-val .free {
+      font-size: 14px; font-weight: 900; color: var(--green);
+      background: rgba(63,125,94,.12); border: 1px solid rgba(63,125,94,.3);
+      padding: 4px 14px; border-radius: 100px;
+    }
+
+    .stack-total {
+      background: linear-gradient(135deg, var(--choco), var(--choco2));
+      border-radius: 16px; padding: 24px 20px; text-align: center;
+      margin-top: 22px; color: var(--btn-text);
+      box-shadow: 0 14px 34px rgba(92,51,32,.28);
+    }
+    .stack-total .row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 15.5px; padding: 9px 0; border-bottom: 1px solid rgba(255,246,234,.18);
+    }
+    .stack-total .row:last-of-type { border-bottom: none; }
+    .stack-total .row b { font-weight: 800; }
+    .stack-total .final {
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,246,234,.3);
+      font-size: 16px; font-weight: 700;
+    }
+    .stack-total .final b {
+      display: block; font-size: clamp(38px, 10vw, 54px); font-weight: 900;
+      color: #FFF6EA; line-height: 1.1; margin-top: 6px;
+    }
+
+    /* ── ההצעה שכבר לא זמינה ── */
+    .oto-gone {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 34px 24px; text-align: center;
+      box-shadow: 0 10px 30px rgba(92,51,32,.08);
+    }
+    .oto-gone h3 { font-size: clamp(21px,4.6vw,28px); font-weight: 900; color: var(--white); margin-bottom: 12px; }
+    .oto-gone p { font-size: 16px; color: var(--cream-dim); line-height: 1.85; }
+
+    /* ── WHATSAPP ── */
+    .wa-sec { background: var(--bg2); border-top: 1px solid var(--borderlt); }
+    .wa-box {
+      max-width: 560px; margin: 0 auto;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 34px 24px 36px; text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 12px 34px rgba(92,51,32,.1);
+    }
+    .wa-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #128C7E, #25D366, #128C7E);
+    }
+    .wa-logo-wrap {
+      width: 70px; height: 70px;
+      background: rgba(37,211,102,.1); border: 1.5px solid rgba(37,211,102,.35);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .wa-box h3 { font-size: clamp(21px, 4.4vw, 28px); font-weight: 900; color: var(--white); margin-bottom: 12px; line-height: 1.3; }
+    .wa-box p { font-size: 16px; color: var(--cream-dim); line-height: 1.85; max-width: 400px; margin: 0 auto 28px; }
+    .wa-join-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #25D366; color: #08301A;
+      font-family: 'Heebo', sans-serif; font-weight: 900; font-size: 16px;
+      padding: 16px 32px; border-radius: 12px; text-decoration: none;
+      transition: all .25s; box-shadow: 0 6px 20px rgba(37,211,102,.28);
+      width: 100%;
+    }
+    @media(min-width:420px){ .wa-join-btn { display: inline-flex; width: auto; font-size: 17px; padding: 17px 40px; } }
+    .wa-join-btn:hover { background: #1fba57; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37,211,102,.4); color: #08301A; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--bg); border-top: 1px solid var(--borderlt); padding: 36px 0; text-align: center; }
+    .footer-sig { font-size: 20px; font-weight: 800; color: var(--cream-dim); margin-bottom: 20px; }
+    .footer-sig span { color: var(--gold); }
+    .footer-social { display: flex; justify-content: center; gap: 14px; margin-bottom: 20px; }
+    .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 50%; color: var(--cream); transition: all .2s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .footer-copy { font-size: 11.5px; color: var(--muted); line-height: 1.75; padding: 0 16px; }
+    .footer-links { display: flex; justify-content: center; gap: 18px; margin-top: 16px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--muted); transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    .skip-link{position:absolute;top:-100px;right:16px;background:var(--gold);color:#111;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;z-index:99999;transition:top .15s;}
+    .skip-link:focus{top:8px;}
+    *:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
+
+    /* ── FADE IN ON SCROLL ── */
+    .fi { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .fi.vis { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE: ביטול אנימציות אינסופיות יקרות ── */
+    @media (max-width: 767px) {
+      .gold-text     { animation: none; }
+      .oto-yes       { animation: btn-breathe 2.6s ease-in-out infinite; background-position: 0% center; }
+      .oto-price-now { animation: none !important; }
+      .pivot-arrow   { animation: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .fi { opacity: 1; transform: none; }
+    }
+  </style>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xmy4ba1ikd");
+  </script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+<span id="main-content"></span>
+
+<!-- ═══ פס ההתקדמות ═══ -->
+<div class="ubar">
+  <div class="wrap">
+    <div class="ubar-step">שלב <b>2</b> מתוך <b>3</b></div>
+    <div class="ubar-track">
+      <div class="ubar-fill" id="ubar-fill"></div>
+      <span class="ubar-pct" id="ubar-pct">55%</span>
+    </div>
+    <div class="ubar-cta"><i>שלב 2 מתוך 3 :</i> סיימי את ההזמנה שלך</div>
+  </div>
+</div>
+
+<!-- ═══ פתיחת המכתב, על נייר המכתבים ═══ -->
+<section class="letter-sec letter-sec-top">
+  <div class="wrap">
+    <div class="letter-card">
+
+      <div class="letter-photo">
+        <img src="dana-shmarim-v2.webp" alt="דנה לחמי" width="104" height="104">
+      </div>
+
+      <div class="letter-meta">
+        <div><i>מאת</i><b>דנה לחמי</b></div>
+        <div><i>אלייך</i><b>סיימי את ההזמנה האישית שלך</b></div>
+      </div>
+
+      <p>
+        <strong>חברה יקרה,</strong><br>
+        ברגעים אלו המערכת שלי קולטת את הפרטים שלך<br>
+        ופותחת לך את הגישה המלאה לסדנה עוגות שמרים של קונדיטוריה.
+      </p>
+
+      <p class="letter-last">ובזמן שאת מחכה..</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ המשך המכתב, על רקע בהיר ═══ -->
+<section class="note-sec">
+  <div class="wrap">
+    <div class="note">
+
+      <p class="note-shout fi">יש לי משהו מאוד חשוב להגיד לך :</p>
+
+      <p class="note-boom fi"><strong>עשית את זה !</strong></p>
+
+      <p class="fi">
+        קיבלת החלטה חכמה שתיקח אותך לרמה הבאה שלך בעולם האפייה.<br>
+        תוך כמה דקות תקבלי את המייל עם פרטי הגישה לסדנה,<br>
+        שם יחכו לך הסדנה המצולמת<br>
+        ומערך המתכונים הכתוב להדפסה.
+      </p>
+
+      <p class="fi">
+        תביני,<br>
+        אחרי 12 שנות אפייה מקצועית,<br>
+        למידה מעמיקה על קונדיטוריה,<br>
+        דיוק מאות מתכונים וחידוד עשרות טכניקות שעזרו לי ולעוד אלפי נשים לאפות בקלות ובכיף,<br>
+        לייעל את הזמן שלהן ולהפיק הרבה יותר מכל אפייה במטבח,<br>
+        בשנתיים האחרונות לקחתי את הסדנאות שלי כמה צעדים קדימה.
+      </p>
+
+      <p class="fi">
+        עד שלא תצפי בסדנה,<br>
+        לא תאמיני כמה תוכן פרקטי,<br>
+        טיפים ודגשים ייחודיים הכנסתי בפנים...
+      </p>
+
+      <p class="fi">
+        <strong>אלפי נשים מכל הארץ כבר רכשו את הסדנאות</strong><br>
+        ושינו לעצמן את החיים.
+      </p>
+
+      <p class="fi">
+        יש כאלו שאומרות שזה הדבר הכי טוב שהן עשו עבור עצמן !<br>
+        ואחרות שמספרות שזו הסדנה עם הכי הרבה ערך שהן קנו.
+      </p>
+
+      <p class="fi">
+        <strong>לא הזמנת רק סדנה...</strong><br>
+        הזמנת שדרוג לכל מה שהכרת עד היום.
+      </p>
+
+      <p class="fi">
+        בסדנה אני חושפת את כל מה שאת צריכה לדעת כדי להכין עוגות שמרים כמו קונדיטורית מקצועית שאופה שנים,<br>
+        איך לשנות ולשלב טעמים כדי שתוכלי ליצור בכל פעם טעם חדש וייחודי רק לך,<br>
+        בלי להסתבך ובביטחון,<br>
+        לייעל את זמן העבודה שלך,<br>
+        לעבוד בצורה פרקטית שתאפשר לך אפילו למכור קינוחים מהבית,<br>
+        להגשים חלום ולהרוויח על הדרך מהצד.
+      </p>
+
+      <p class="fi">
+        יחד עם זאת,<br>
+        יש משהו אחד <strong>שיכול לעצור אותך מההצלחה...</strong>
+      </p>
+
+      <p class="fi">
+        אני לא מדברת על הסדנה,<br>
+        בסדנה יש לך את כל מה שאת צריכה.<br>
+        <strong>אני מדברת עלייך.</strong>
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ המספרים ═══ -->
+<section class="nums-sec">
+  <div class="wrap">
+    <h2 class="title fi">הנה <span class="gold-text">המספרים:</span></h2>
+
+    <!-- ⚠️ ממתין לנתונים אמיתיים. לא להעלות מספרים משוערים לאוויר. -->
+    <div class="nums-grid">
+      <div class="num-card fi">
+        <div class="num-big">__%</div>
+        <p>מהנשים שרוכשות סדנה<br>לא פותחות אותה בכלל.</p>
+      </div>
+      <div class="num-card fi">
+        <div class="num-big">__%</div>
+        <p>מתחילות לצפות<br>ולא מסיימות את הסדנה.</p>
+      </div>
+      <div class="num-card fi">
+        <div class="num-big">__%</div>
+        <p>לא מיישמות אפילו<br>טכניקה אחת מתוך מה שלמדו.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ הגשר להצעה ═══ -->
+<section class="bridge-sec">
+  <div class="wrap">
+    <div class="bridge-body">
+      <p class="fi">
+        וכמו שהבנת,<br>
+        <strong>ההצלחה שלך היא ההצלחה שלי.</strong>
+      </p>
+      <p class="fi">
+        בדיוק בגלל זה אני רוצה לעזור לך ליישם את כל השיטות,<br>
+        הטכניקות והכלים שיש בסדנה...
+      </p>
+    </div>
+
+    <h2 class="bridge-head fi">יש לי הצעה<br><span class="gold-text">שבחיים לא חשבתי שאציע.</span></h2>
+
+    <div class="bridge-body">
+      <p class="fi">
+        מאז שהחלטתי להתמקד רק בסדנאות שלי,<br>
+        אני כל הזמן חושבת<br>
+        "מה עוד אני יכולה לתת מעצמי ?"
+      </p>
+      <p class="fi">
+        אז עלה לי רעיון לתת לך הצעה שלא נתתי בחיים.<br>
+        לתת לך את כל מה שאת צריכה כדי להיות <strong>קונדיטורית מקצועית שמתמחה בבצקים</strong>.<br>
+        וכל זה בלי לצאת מהבית.
+      </p>
+    </div>
+
+    <p class="red-shout fi">לא תראי את ההצעה הזו<br>בשום מקום אחר באינטרנט.</p>
+
+    <div class="bridge-body">
+      <p class="fi">
+        לדף הזה בלבד,<br>
+        יש לך הזדמנות חד פעמית<br>
+        לקבל ממני...
+      </p>
+    </div>
+
+    <div class="bundle-name fi">
+      <span class="gold-text">באנדל קונדיטורית</span>
+    </div>
+    <span class="pivot-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ═══ ההצעה ═══ -->
+<section class="oto-sec">
+  <div class="wrap">
+    <div class="oto-box fi">
+
+
+      <div class="oto-body">
+
+        <p class="offer-lead fi">הצעה חד פעמית, לרוכשות סדנת עוגות השמרים בלבד</p>
+
+        <!-- ── תוכנית 1 ── -->
+        <div class="ws-card">
+          <div class="ws-mock"><img src="../crumbl-cookies/bundle-crumbl-nobg-v1.webp" alt="סדנת קראמבל קוקיז" loading="lazy"></div>
+          <div class="ws-body">
+            <span class="ws-idx">התוכנית הראשונה</span>
+            <div class="ws-name gold-text">סדנת קראמבל קוקיז</div>
+            <p class="ws-why">
+              העוגייה שכולן רוצות,<br>
+              ואף אחת לא מצליחה לשחזר.<br>
+              עבה,<br>
+              מושחתת,<br>
+              עם פרלין שנמס בפנים.
+            </p>
+            <div class="ws-learn-title">מה תלמדי בה?</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>בצק שוקולד צ'יפס מטורף, עם הסוד שמביא לעוגייה המושחתת</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>בצק אמסטרדם משוגע, שיוצא מדויק בכל פעם מחדש</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>פרלינים מושחתים בטעמים מטורפים</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>יציבות ומרקם מושלמים, לא יבש מדי ולא רטוב מדי</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>מראה שגורם לרייר, כזה שאי אפשר שלא לצלם</span></li>
+            </ul>
+            <div class="ws-out">מחוץ לדף הזה התוכנית הזו נמכרת ב: <b>688 ₪</b></div>
+          </div>
+        </div>
+
+        <div class="ws-plus" aria-hidden="true">+</div>
+
+        <!-- ── תוכנית 2 ── -->
+        <div class="ws-card">
+          <div class="ws-mock"><img src="rugelach-nobg.webp" alt="סדנת מגולגלות בכל הטעמים" loading="lazy"></div>
+          <div class="ws-body">
+            <span class="ws-idx">התוכנית השנייה</span>
+            <div class="ws-name gold-text">סדנת מגולגלות בכל הטעמים</div>
+            <p class="ws-why">
+              את כבר בעולם של בצק.<br>
+              את יודעת ללוש,<br>
+              להתפיח,<br>
+              לרדד.<br>
+              המגולגלות לוקחות בדיוק את הידיים האלה ומכניסות אותן לעולם הפריך.
+            </p>
+            <div class="ws-learn-title">מה תלמדי בה?</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>עבודה נכונה עם בצקים פריכים, כמו שאי אפשר ללמוד מספר</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>פרלינים עשירים ומדויקים, בעבודת יד</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>רידוד, מילוי, גלגול ואפייה נכונה, צעד אחר צעד</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>חיתוך מדויק ומושלם, באפס מאמץ</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>השיטה ליצור בכל פעם טעם חדש שרק שלך</span></li>
+            </ul>
+            <div class="ws-out">מחוץ לדף הזה התוכנית הזו נמכרת ב: <b>588 ₪</b></div>
+          </div>
+        </div>
+
+        <div class="ws-plus" aria-hidden="true">+</div>
+
+        <!-- ── תוכנית 3 ── -->
+        <div class="ws-card">
+          <div class="ws-mock"><img src="../mockup-devices-v13.webp" alt="סדנת עוגת השוקולד המושלמת" loading="lazy"></div>
+          <div class="ws-body">
+            <span class="ws-idx">התוכנית השלישית</span>
+            <div class="ws-name gold-text">סדנת עוגת השוקולד המושלמת</div>
+            <p class="ws-why">
+              העוגה שסוגרת כל שולחן.<br>
+              רכה,<br>
+              לחה,<br>
+              עשירה בטירוף.<br>
+              זו שכל אחת מבקשת ממך שוב אחרי הביס הראשון.
+            </p>
+            <div class="ws-learn-title">מה תלמדי בה?</div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>הבסיס המדויק לעוגת שוקולד לחה שנשארת רכה גם למחרת</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>גנאש וציפויים בעבודה נכונה, בלי גושים ובלי הפתעות</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>אפייה מדויקת, כדי שהעוגה לא תצא יבשה ולא שקועה</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>הגשה ועיצוב פשוטים שגורמים לה להיראות מקונדיטוריה</span></li>
+            </ul>
+            <div class="ws-out">מחוץ לדף הזה התוכנית הזו נמכרת ב: <b>297 ₪</b></div>
+          </div>
+        </div>
+
+        <div class="total-out fi">
+          המחיר בחוץ של שלושת התוכניות הוא:
+          <b>1,573 ₪</b>
+        </div>
+
+        <p class="oto-once fi">הצעה חד פעמית לדף הזה בלבד !</p>
+
+        <div class="oto-timer">
+          <div class="oto-timer-label">ההצעה נעלמת בעוד:</div>
+          <div class="oto-timer-row" dir="ltr">
+            <div class="oto-tunit"><div class="oto-tdig" id="ot-m">10</div><div class="oto-tlab">דקות</div></div>
+            <div class="oto-tsep">:</div>
+            <div class="oto-tunit"><div class="oto-tdig" id="ot-s">00</div><div class="oto-tlab">שניות</div></div>
+          </div>
+        </div>
+
+        <p class="red-warn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>אם תרענני את הדף או תחזרי אחורה,<br>ההצעה הזו תיעלם לתמיד.</span>
+        </p>
+
+        <div class="oto-price-wrap">
+          <div class="oto-price-pre">המחיר שלך לדף הזה בלבד הוא רק:</div>
+          <div>
+            <span class="oto-price-now" style="animation:price-pulse 2.4s ease-in-out infinite">297</span><span class="oto-price-cur"> ₪</span>
+          </div>
+          <div class="oto-price-orig">1,573 ₪</div>
+          <div class="oto-save">חסכת 1,276 ₪</div>
+        </div>
+
+        <a id="oto-yes-btn"
+           href="#oto-pending"
+           class="oto-yes"
+           onclick="try{localStorage.setItem('fb_purchase_value','297');try{fbq('track','InitiateCheckout',{currency:'ILS',value:297});}catch(e){}localStorage.setItem('fb_purchase_ticket','tk'+Date.now()+Math.random().toString(36).slice(2,10));localStorage.setItem('fb_purchase_ts',Date.now().toString());}catch(e){}">
+          כן! אני רוצה את באנדל קונדיטורית ←
+        </a>
+        <button class="oto-no" onclick="skipOto()">לא תודה, אני מוותרת על ההזדמנות הזאת</button>
+
+        <!-- ═══ בונוסים ═══ -->
+        <div class="bonus-head">
+          <div class="kicker">אבל זה לא הכל...</div>
+          <p>
+            תוסיפי את באנדל קונדיטורית להזמנה שלך<br>
+            ותקבלי גם 3 בונוסים בשווי מאות שקלים :
+          </p>
+        </div>
+
+        <div class="bonus-list">
+
+          <div class="bonus-card">
+            <span class="bonus-num">בונוס #1</span>
+            <h4>מדריך ליצירת כל טעם לקראמבל + למגולגלות</h4>
+            <p>
+              מדריך מפורט שבו מחכים לך כל הדגשים וההנחיות לשינוי ושדרוג הטעמים,<br>
+              כך שתוכלי ליצור בכל פעם טעם חדש וייחודי רק לך✨<br>
+              בלי לנחש ובלי להסתבך📋
+            </p>
+            <div class="bonus-val">
+              <span class="was">שווי: <s>97 ₪</s></span>
+              <span class="free">בשבילך: בחינם !</span>
+            </div>
+          </div>
+
+          <div class="bonus-card">
+            <span class="bonus-num">בונוס #2</span>
+            <h4>הרחבת מתכוני קראמבל קוקיז</h4>
+            <p>
+              חוברת מתכונים נוספת עם הרחבה לעוד 7 טעמים מטורפים לפרלינים שתוכלי ליצור לגמרי בעצמך !<br>
+              בטעמים הכי טרנדיים וממכרים שיש🍪
+            </p>
+            <p class="flavor-row">פיסטוק | שוקולד-פירות יער🫐 | פרינגלס | במבה נוגט🥜 | קינמונים | אפרופו | <bdi>Trix</bdi>🍓</p>
+            <div class="bonus-val">
+              <span class="was">שווי: <s>197 ₪</s></span>
+              <span class="free">בשבילך: בחינם !</span>
+            </div>
+          </div>
+
+          <div class="bonus-card">
+            <span class="bonus-num">בונוס #3</span>
+            <h4>מתכון בונוס כדורי שוקולד</h4>
+            <p>
+              החלטתי לפנק אותך גם במתכון המטורף הזה, במתנה !🍫<br>
+              כדורי שוקולד אמיתיים, עסיסיים, מפנקים והכי שוקולדיים שיש !<br>
+              את חייבת שיהיה לך את המתכון הזה...
+            </p>
+            <div class="bonus-val">
+              <span class="was">שווי: <s>97 ₪</s></span>
+              <span class="free">בשבילך: בחינם !</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="stack-total">
+          <div class="row"><span>סדנת קראמבל קוקיז</span><b>688 ₪</b></div>
+          <div class="row"><span>סדנת מגולגלות בכל הטעמים</span><b>588 ₪</b></div>
+          <div class="row"><span>סדנת עוגת השוקולד המושלמת</span><b>297 ₪</b></div>
+          <div class="row"><span>3 בונוסים</span><b>391 ₪</b></div>
+          <div class="row"><span>שווי כולל</span><b>1,964 ₪</b></div>
+          <div class="final">
+            המחיר שלך לדף הזה בלבד הוא רק:
+            <b>297 ₪</b>
+          </div>
+        </div>
+
+        <a id="oto-yes-btn2"
+           href="#oto-pending"
+           class="oto-yes"
+           style="margin-top:22px"
+           onclick="try{localStorage.setItem('fb_purchase_value','297');try{fbq('track','InitiateCheckout',{currency:'ILS',value:297});}catch(e){}localStorage.setItem('fb_purchase_ticket','tk'+Date.now()+Math.random().toString(36).slice(2,10));localStorage.setItem('fb_purchase_ts',Date.now().toString());}catch(e){}">
+          אני רוצה את הבאנדל ב-297 ₪ ←
+        </a>
+        <button class="oto-no" onclick="skipOto()">לא תודה, אני מוותרת על ההזדמנות הזאת</button>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ וואטסאפ ═══ -->
+<section class="wa-sec">
+  <div class="wrap">
+    <div class="wa-box fi">
+      <div class="wa-logo-wrap">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <h3>הצטרפי לקבוצת <span class="gold-text">עד לתוצאה המושלמת</span></h3>
+      <p>
+        קבוצת וואטסאפ בלעדית למשתתפות הסדנאות.<br>
+        טיפים,<br>
+        תמונות,<br>
+        עזרה הדדית,<br>
+        ואני עצמי בפנים איתכן.
+      </p>
+      <a href="https://chat.whatsapp.com/Cx1OlhrXW6L6jzEiseXPam?mode=gi_t" target="_blank" rel="noopener" class="wa-join-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#08301A" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        אני מצטרפת לקהילה
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ פוטר ═══ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-sig">אוהבת המון, <span>דנה</span> ♥</div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/dana_lachmi/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.facebook.com/danalachmichoice/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://wa.me/972526606234" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+    <div class="footer-links">
+      <a href="https://dana-lachmi.co.il/תקנון/" target="_blank" rel="noopener">תקנון ומדיניות פרטיות</a>
+      <a href="../accessibility.html">הצהרת נגישות</a>
+    </div>
+    <div class="footer-copy">© 2026 דנה לחמי, Bakery House. כל הזכויות שמורות.</div>
+  </div>
+</footer>
+
+<!-- ═══ פס ההתקדמות ═══ -->
+<script>
+(function(){
+  var fill = document.getElementById('ubar-fill');
+  var pct  = document.getElementById('ubar-pct');
+  if(!fill) return;
+  // הפס מתמלא עד 99% ונעצר שם: ההזמנה כמעט סגורה, נשאר צעד אחד
+  var START = 55, TARGET = 99, n = START;
+  requestAnimationFrame(function(){ fill.style.width = TARGET + '%'; });
+  if(!pct) return;
+  // המונה מתקדם באותו קצב של הפס (5.5 שניות), כדי שיהיה זמן לראות אותו
+  var STEPS = TARGET - START;
+  var t = setInterval(function(){
+    n++;
+    if(n >= TARGET){ n = TARGET; clearInterval(t); }
+    pct.textContent = n + '%';
+  }, Math.round(5500 / STEPS));
+})();
+</script>
+
+<!-- ═══ קישור התשלום של ההצעה ═══ -->
+<script>
+/* ⚠️ ההצעה החדשה (2 סדנאות, 249 ₪) צריכה מוצר וקישור קארדקום חדשים.
+   הקישור הישן היה של מגולגלות בלבד ב-97 ₪ ולכן הוסר, כדי שלא ייגבה סכום שגוי.
+   כשמגיע הקישור החדש: להדביק אותו כאן, כולל
+   ?SuccessRedirectUrl=https%3A%2F%2Flp.dana-lachmi.co.il%2FBABKA%2Fthank-you-bundle.html
+   ולוודא ב-Cardcom: Notify נוסף לוובהוק של ה-CAPI, ובלי פיקסל בהגדרות קארדקום עצמו. */
+const OTO_CARDCOM = '';
+
+(function(){
+  const btns = ['oto-yes-btn','oto-yes-btn2'].map(id => document.getElementById(id)).filter(Boolean);
+  if (OTO_CARDCOM) {
+    btns.forEach(b => { b.href = OTO_CARDCOM; });
+    return;
+  }
+  // אין עדיין קישור תשלום: הכפתור נראה זהה אבל לא מוביל לסליקה שגויה
+  btns.forEach(b => b.addEventListener('click', function(e){
+    e.preventDefault();
+    let note = document.getElementById('oto-pending-note');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'oto-pending-note';
+      note.style.cssText = 'margin:10px 0 0;padding:12px 16px;border-radius:10px;background:rgba(180,68,47,.08);border:1px solid rgba(180,68,47,.3);color:#B4442F;font-size:14px;font-weight:700;text-align:center;line-height:1.6';
+      note.textContent = 'קישור התשלום להצעה החדשה עדיין לא הוגדר בקארדקום.';
+    }
+    b.insertAdjacentElement('afterend', note);
+  }));
+})();
+</script>
+
+<!-- ═══ ההצעה נעלמת ברענון או בחזרה אחורה ═══ -->
+<script>
+/* הדף מבטיח לגולשת שרענון או חזרה אחורה מבטלים את ההצעה, אז זה מה שקורה בפועל.
+   להחזרת ההצעה בבדיקות: להוסיף ?reset=1 לכתובת.
+   לביטול ההתנהגות לגמרי: OTO_KILL_ON_REVISIT = false */
+const OTO_KILL_ON_REVISIT = true;
+const OTO_SEEN_KEY = 'babka_oto_seen';
+
+(function(){
+  if (window !== window.top) return; // בתוך iframe של קארדקום לא נוגעים בכלום
+
+  if (new URLSearchParams(location.search).has('reset')) {
+    ['babka_oto_seen','babka_oto_end'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    return;
+  }
+  if (!OTO_KILL_ON_REVISIT) return;
+
+  var seen;
+  try { seen = localStorage.getItem(OTO_SEEN_KEY); } catch(e) { return; }
+
+  if (seen) {
+    // ביקור חוזר: מסירים את ההצעה ומשאירים במקומה הסבר קצר
+    document.addEventListener('DOMContentLoaded', function(){
+      var box = document.querySelector('.oto-box');
+      if (!box) return;
+      var gone = document.createElement('div');
+      gone.className = 'oto-gone';
+      gone.innerHTML = '<h3>ההצעה הזו כבר לא זמינה.</h3>' +
+        '<p>היא הייתה חד פעמית, לביקור אחד בדף הזה בלבד.<br>' +
+        'הסדנה שרכשת היום מחכה לך במייל,<br>' +
+        'ואני כאן לכל שאלה בקבוצת הוואטסאפ שלמטה.</p>';
+      box.replaceWith(gone);
+      // גם הגשר שמוביל אליה מיותר עכשיו
+      var bridge = document.querySelector('.bridge-sec');
+      if (bridge) bridge.remove();
+      var nums = document.querySelector('.nums-sec');
+      if (nums) nums.remove();
+    });
+    return;
+  }
+
+  // ביקור ראשון: מסמנים רק כשהגולשת עוזבת, כדי שרענון מיידי בטעות לא יעניש אותה מוקדם מדי
+  window.addEventListener('pagehide', function(){
+    try { localStorage.setItem(OTO_SEEN_KEY, Date.now().toString()); } catch(e) {}
+  });
+})();
+</script>
+
+<!-- ═══ טיימר ההצעה ═══ -->
+<script>
+const OTO_DURATION = 10 * 60; // 10 דקות בשניות
+let otoDone = false;
+
+(function(){
+  const key   = 'babka_oto_end';
+  const saved = localStorage.getItem(key);
+  let end;
+  if(saved && parseInt(saved) > Date.now()){
+    end = parseInt(saved);
+  } else {
+    end = Date.now() + OTO_DURATION * 1000;
+    localStorage.setItem(key, end);
+  }
+
+  function padOto(n){ return String(n).padStart(2,'0'); }
+
+  function tickOto(){
+    if(otoDone) return;
+    const diff = Math.max(0, end - Date.now());
+    const m = Math.floor(diff / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const mEl = document.getElementById('ot-m');
+    const sEl = document.getElementById('ot-s');
+    if(mEl) mEl.textContent = padOto(m);
+    if(sEl) sEl.textContent = padOto(s);
+
+    if(diff < 60000){
+      [mEl, sEl].forEach(el => { if(el) el.classList.add('urgent'); });
+    }
+
+    if(!diff){
+      otoDone = true;
+      ['oto-yes-btn','oto-yes-btn2'].forEach(function(id){
+        const btn = document.getElementById(id);
+        if(btn){
+          btn.textContent = 'ההצעה פגה. תודה';
+          btn.style.cssText += ';background:#9B8474;animation:none;pointer-events:none;cursor:default;opacity:.65';
+        }
+      });
+    }
+  }
+
+  tickOto();
+  setInterval(tickOto, 1000);
+})();
+
+function skipOto(){
+  const box = document.querySelector('.oto-box');
+  if(box){
+    box.style.transition = 'opacity .4s, transform .4s';
+    box.style.opacity = '0';
+    box.style.transform = 'translateY(20px)';
+    setTimeout(() => { box.remove(); }, 420);
+  }
+}
+</script>
+
+<!-- ═══ FADE IN ═══ -->
+<script>
+(function(){
+  const els = document.querySelectorAll('.fi');
+  if(!('IntersectionObserver' in window)){ els.forEach(e => e.classList.add('vis')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if(en.isIntersecting){ en.target.classList.add('vis'); io.unobserve(en.target); }
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+
+<!-- ═══ פיקסל ═══ -->
+<script>
+window.addEventListener('load', function(){
+  if (window !== window.top) return; // קארדקום טוען iframe — לא יורים פיקסל
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  function _params_oid(){var p=new URLSearchParams(window.location.search);return p.get('internaldealnumber')||p.get('DocumentId')||p.get('InvoiceNumber')||p.get('lowprofilecode')||p.get('LowProfileId')||null;}
+  fbq('init','1608324479735138');
+  fbq('track','PageView');
+  var _params = new URLSearchParams(window.location.search);
+  var _orderId = _params_oid();
+  var _stored = parseFloat(localStorage.getItem('fb_purchase_value') || '0');
+  var _ticket = localStorage.getItem('fb_purchase_ticket');
+  var _tstamp = parseFloat(localStorage.getItem('fb_purchase_ts') || '0');
+  var _fresh  = !!_ticket && _tstamp > 0 && (Date.now() - _tstamp) < 86400000; // 24 שעות
+  // יורים Purchase רק על הוכחת רכישה: מספר עסקה מקארדקום, או כרטיס תשלום טרי מהמכשיר הזה
+  if (!_orderId && !_fresh) return;
+  var _eventId = _orderId ? ('cardcom_' + _orderId) : ('tk_' + _ticket);
+  var _key = 'fb_purchase_evt_' + _eventId;
+  if (localStorage.getItem(_key)) return;          // דדופ קבוע לפי מזהה אירוע
+  localStorage.setItem(_key, Date.now().toString());
+  localStorage.removeItem('fb_purchase_value');
+  localStorage.removeItem('fb_purchase_ticket');
+  localStorage.removeItem('fb_purchase_ts');
+  var _ev = {currency:'ILS', value: (_stored > 0) ? _stored : 197};
+  if (_orderId) _ev.order_id = _orderId;
+  // הרכישות נספרות מהשרת (Conversions API מקארדקום) — הפיקסל בדפדפן לא יורה Purchase, כדי למנוע ספירה כפולה. כובה 30.7.2026
+  // fbq('track','Purchase', _ev, {eventID: _eventId});
+});
+</script>
+</body>
+</html>

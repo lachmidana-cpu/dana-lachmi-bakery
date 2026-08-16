@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ברכות! הצטרפת לסדנת קראמבל קוקיז | דנה לחמי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Josefin+Sans:wght@200&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Josefin+Sans:wght@200&display=swap" rel="stylesheet"></noscript>
+  <style>
+    :root {
+      --bg:       #080808;
+      --bg2:      #101010;
+      --bg3:      #181818;
+      --cream:    #EDE3CE;
+      --cream-dim:#A8997C;
+      --gold:     #C8A55A;
+      --gold-br:  #E8C87C;
+      --gold-dk:  #8A6C30;
+      --white:    #F8F5F0;
+      --muted:    #504840;
+      --green:    #4A8C6A;
+      --border:   rgba(200,165,90,.18);
+      --borderlt: rgba(240,230,208,.06);
+      --red:      #E05252;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+    @keyframes pop-in {
+      0%   { opacity: 0; transform: scale(.85) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(200,165,90,.45); }
+      70%  { box-shadow: 0 0 0 18px rgba(200,165,90,.0); }
+      100% { box-shadow: 0 0 0 0 rgba(200,165,90,.0); }
+    }
+    @keyframes tick-anim {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.07); }
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+    @media(min-width:480px){ .wrap { padding: 0 24px; } }
+
+    /* ── HEADER ── */
+    .ty-header {
+      background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(200,165,90,.08) 0%, transparent 70%), var(--bg2);
+      border-bottom: 1px solid var(--borderlt);
+      padding: 32px 18px 24px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .ty-header::before {
+      content:''; position:absolute; inset:0;
+      background-image: radial-gradient(circle, rgba(200,165,90,.06) 1px, transparent 1px);
+      background-size: 36px 36px; pointer-events:none;
+    }
+    .logo-line {
+      font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 200;
+      letter-spacing: 5px; color: var(--cream-dim); text-transform: uppercase;
+      margin-bottom: 16px; position: relative;
+    }
+    .logo-line span { color: var(--gold); }
+    .ty-check {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(74,140,106,.15);
+      border: 2px solid rgba(74,140,106,.55);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      animation: pop-in .7s cubic-bezier(.175,.885,.32,1.275) .3s both;
+      position: relative;
+    }
+    .ty-check svg { width: 38px; height: 38px; }
+    .ty-header h1 {
+      font-size: clamp(26px, 5vw, 42px); font-weight: 900; color: var(--white);
+      line-height: 1.2; margin-bottom: 14px; text-align: center;
+      animation: pop-in .6s .15s ease both;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold-br), var(--gold), var(--gold-br));
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 5s linear infinite;
+    }
+    .ty-sub {
+      font-size: 16px; color: var(--cream-dim); line-height: 1.75; text-align: center;
+      animation: pop-in .6s .3s ease both; max-width: 520px; margin: 0 auto;
+    }
+    @media(min-width:480px){ .ty-sub { font-size: 17px; } }
+
+    /* ── CONFIRMATION ── */
+    .confirm-sec { padding: 44px 0; }
+    .confirm-box {
+      background: var(--bg2); border: 1px solid rgba(200,165,90,.2);
+      border-radius: 20px; padding: 28px 24px;
+      animation: pop-in .6s .45s ease both;
+    }
+    @media(min-width:480px){ .confirm-box { padding: 36px 36px; } }
+    .confirm-title {
+      font-size: 13px; font-weight: 700; color: var(--gold);
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .confirm-list { list-style: none; }
+    .confirm-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--borderlt);
+      font-size: 15px; color: var(--cream);
+    }
+    .confirm-list li:last-child { border-bottom: none; }
+    .confirm-check { color: var(--gold); font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .confirm-note {
+      margin-top: 20px; padding: 14px 18px;
+      background: rgba(74,140,106,.1); border: 1px solid rgba(74,140,106,.25);
+      border-radius: 12px; font-size: 14px; color: #6dbf94; line-height: 1.6;
+    }
+
+    /* ── OTO SECTION ── */
+    .oto-sec { padding: 0 0 60px; }
+    .oto-box {
+      background: linear-gradient(145deg, #12100a, #0e0c08);
+      border: 1px solid rgba(200,165,90,.35);
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(200,165,90,.1);
+      animation: pop-in .6s .6s ease both;
+    }
+
+    /* OTO Header */
+    .oto-head { background: transparent; text-align: center; padding: 28px 24px 0; }
+    .oto-head p {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold), var(--gold-br));
+      padding: 11px 30px; border-radius: 8px;
+      font-size: 15px; font-weight: 900; color: var(--bg);
+      letter-spacing: .5px; line-height: 1;
+    }
+
+    /* OTO Body */
+    .oto-body { padding: 28px 24px 32px; }
+    @media(min-width:480px){ .oto-body { padding: 36px 36px 40px; } }
+
+    .oto-label {
+      display: inline-block; background: rgba(200,165,90,.12);
+      border: 1px solid rgba(200,165,90,.3); color: var(--gold);
+      font-size: 11px; font-weight: 800; letter-spacing: 2px;
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 18px;
+    }
+    .oto-title {
+      font-size: clamp(22px, 4vw, 34px); font-weight: 900;
+      color: var(--white); line-height: 1.2; margin-bottom: 14px;
+    }
+    .oto-desc { font-size: 15px; color: var(--cream-dim); line-height: 1.85; margin-bottom: 24px; text-align: center; }
+    @media(min-width:480px){ .oto-desc { font-size: 16px; } }
+    .oto-desc strong { color: var(--cream); }
+
+    /* OTO Image */
+    .oto-img {
+      width: 100%; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden;
+      background: var(--bg3); border: 1px solid var(--borderlt);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .oto-img img { width: 100%; height: 100%; object-fit: cover; }
+    .oto-img-ph { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); opacity: .35; }
+    .oto-img-ph svg { width: 36px; height: 36px; }
+
+    /* OTO What's inside */
+    .oto-includes {
+      background: rgba(200,165,90,.05); border: 1px solid rgba(200,165,90,.14);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 24px;
+    }
+    .oto-includes-title { font-size: 14px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin-bottom: 10px; text-align: center; }
+    .oto-includes ul { list-style: none; }
+    .oto-includes li {
+      font-size: 14px; color: var(--cream-dim); padding: 5px 0;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .oto-includes li::before { content: '✦'; color: var(--gold); font-size: 9px; flex-shrink: 0; margin-top: 6px; opacity: .7; }
+
+    /* OTO Price */
+    .oto-price-row {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 4px; margin-bottom: 8px;
+    }
+    .oto-price-orig { font-size: 18px; color: var(--muted); text-decoration: line-through; }
+    .oto-price-now { font-size: 52px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .oto-price-cur { font-size: 22px; font-weight: 900; color: var(--gold); }
+    .oto-price-note { font-size: 13px; color: var(--cream-dim); margin-bottom: 24px; text-align: center; }
+    .oto-price-note strong { color: var(--green); }
+
+    /* OTO Timer */
+    .oto-timer {
+      background: rgba(8,8,8,.6); border: 1px solid rgba(200,165,90,.2);
+      border-radius: 14px; padding: 16px 20px; text-align: center; margin-bottom: 24px;
+    }
+    .oto-timer-label { font-size: 12px; color: var(--cream-dim); margin-bottom: 10px; letter-spacing: 1px; font-weight: 600; }
+    .oto-timer-row {
+      display: flex; justify-content: center; gap: 8px; direction: ltr; align-items: flex-start;
+    }
+    .oto-tunit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .oto-tdig {
+      font-size: clamp(28px, 7vw, 42px); font-weight: 900; color: var(--white);
+      background: var(--bg3); border: 1px solid rgba(200,165,90,.2);
+      border-radius: 8px; padding: 6px 10px; min-width: 52px;
+      text-align: center; line-height: 1; font-variant-numeric: tabular-nums;
+      animation: tick-anim .5s ease infinite;
+    }
+    .oto-tdig.urgent { color: var(--red); border-color: rgba(224,82,82,.3); }
+    .oto-tlab { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .oto-tsep { font-size: clamp(24px,6vw,36px); font-weight: 900; color: var(--gold); line-height: 1.3; padding-top: 4px; }
+
+    /* OTO CTAs */
+    .oto-yes {
+      display: block; width: 100%;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold-br), var(--gold), var(--gold-br), var(--gold-dk));
+      background-size: 300% auto; animation: shimmer 4s linear infinite;
+      color: var(--bg); font-size: clamp(16px,3vw,20px); font-weight: 900;
+      padding: 18px 24px; border-radius: 12px; border: none; cursor: pointer;
+      font-family: 'Heebo', sans-serif; text-decoration: none;
+      box-shadow: 0 6px 30px rgba(200,165,90,.4);
+      transition: transform .2s, box-shadow .2s; text-align: center; line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .oto-yes:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(200,165,90,.6); }
+    .oto-no {
+      display: block; width: 100%; text-align: center; padding: 12px;
+      font-size: 13px; color: var(--muted); cursor: pointer;
+      transition: color .2s; text-decoration: underline; text-underline-offset: 3px;
+      background: none; border: none; font-family: 'Heebo', sans-serif;
+    }
+    .oto-no:hover { color: var(--cream-dim); }
+
+    @keyframes price-pulse {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(200,165,90,0); }
+      50% { transform: scale(1.08); text-shadow: 0 0 24px rgba(200,165,90,.5); }
+    }
+
+    /* ── WA SECTION ── */
+    .wa-sec { background: var(--bg2); border-top: 1px solid var(--borderlt); padding: 52px 0; text-align: center; }
+    .wa-box {
+      max-width: 560px; margin: 0 auto;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,165,90,.04) 0%, transparent 70%), var(--bg);
+      border: 1px solid rgba(37,211,102,.22);
+      border-radius: 20px; padding: 40px 28px;
+      position: relative; overflow: hidden;
+    }
+    .wa-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #128C7E, #25D366, #128C7E);
+    }
+    .wa-logo-wrap {
+      width: 72px; height: 72px;
+      background: rgba(37,211,102,.1); border: 1.5px solid rgba(37,211,102,.28);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .wa-box h3 { font-size: clamp(20px, 4vw, 28px); font-weight: 900; color: var(--white); margin-bottom: 12px; line-height: 1.3; }
+    .wa-box p { font-size: 16px; color: var(--cream-dim); line-height: 1.78; max-width: 400px; margin: 0 auto 32px; }
+    .wa-join-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #25D366; color: #0a2e14;
+      font-family: 'Heebo', sans-serif; font-weight: 900; font-size: 16px;
+      padding: 16px 32px; border-radius: 12px; text-decoration: none;
+      transition: all .25s; box-shadow: 0 4px 24px rgba(37,211,102,.2);
+      width: 100%;
+    }
+    @media(min-width:420px){ .wa-join-btn { display: inline-flex; width: auto; font-size: 17px; padding: 18px 40px; } }
+    .wa-join-btn:hover { background: #1fba57; transform: translateY(-2px); box-shadow: 0 10px 36px rgba(37,211,102,.35); color: #0a2e14; }
+
+    /* ── EMAIL NOTICE + WA TEASER ── */
+    .email-notice {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(200,165,90,.07); border: 1px solid rgba(200,165,90,.16);
+      border-radius: 12px; padding: 11px 18px;
+      max-width: 460px; margin: 18px auto 0;
+      font-size: 13px; color: var(--cream-dim); line-height: 1.5; text-align: center;
+      animation: pop-in .6s .5s ease both;
+    }
+    .email-notice svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; opacity: .8; }
+    .wa-teaser {
+      max-width: 460px; margin: 14px auto 0; text-align: center;
+      font-size: 14px; color: var(--cream-dim); line-height: 1.65;
+      animation: pop-in .6s .65s ease both;
+    }
+    .wa-teaser strong { color: var(--cream); font-weight: 700; }
+    .wa-teaser .scroll-arr {
+      display: block; color: var(--gold); margin-top: 6px; font-size: 16px; opacity: .7;
+      animation: float-badge 2s ease-in-out infinite;
+    }
+    /* ── OTO SUBTITLE ── */
+    @keyframes notify-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(200,165,90,.55); border-color: rgba(200,165,90,.18); }
+      40%  { box-shadow: 0 0 0 8px rgba(200,165,90,0); border-color: rgba(200,165,90,.7); }
+      60%  { box-shadow: 0 0 0 0 rgba(200,165,90,0);  border-color: rgba(200,165,90,.18); }
+      80%  { box-shadow: 0 0 0 5px rgba(200,165,90,0); border-color: rgba(200,165,90,.5); }
+      100% { box-shadow: 0 0 0 0 rgba(200,165,90,0);  border-color: rgba(200,165,90,.18); }
+    }
+    .oto-subtitle {
+      text-align: center; font-size: 15px; font-weight: 600;
+      color: var(--cream-dim); margin-bottom: 22px;
+      padding: 10px 18px;
+      background: rgba(200,165,90,.06); border: 1px solid rgba(200,165,90,.18);
+      border-radius: 10px;
+      animation: notify-pulse 2.4s ease-in-out infinite;
+    }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--bg); border-top: 1px solid var(--borderlt); padding: 36px 0; text-align: center; }
+    .footer-sig { font-size: 20px; font-weight: 800; color: var(--cream-dim); margin-bottom: 20px; }
+    .footer-sig span { color: var(--gold); }
+    .footer-social { display: flex; justify-content: center; gap: 14px; margin-bottom: 20px; }
+    .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 50%; color: var(--cream); transition: all .2s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 16px rgba(200,165,90,.15); transform: translateY(-2px); }
+    .footer-copy { font-size: 11px; color: var(--muted); line-height: 1.75; padding: 0 16px; }
+    .footer-links { display:flex; justify-content:center; gap:18px; margin-top:16px; flex-wrap:wrap; }
+    .footer-links a { font-size:13px; color:var(--muted); transition:color .2s; }
+    .footer-links a:hover { color:var(--gold); }
+    .skip-link{position:absolute;top:-100px;right:16px;background:var(--gold);color:#111;padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;z-index:99999;transition:top .15s;}
+    .skip-link:focus{top:8px;}
+    *:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
+  </style>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xmy4ba1ikd");
+    </script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<canvas id="confetti-canvas"></canvas>
+
+<span id="main-content"></span>
+<!-- ═══ HEADER ═══ -->
+<div class="ty-header">
+  <div class="logo-line">DANA LACHMI <span>✦</span> Bakery House</div>
+  <div class="ty-check">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4A8C6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <h1><span class="gold-text">ברוכה הבאה!</span></h1>
+  <p class="ty-sub">
+    את עכשיו חלק ממשפחת הסדנאות של דנה לחמי.<br>
+    הגישה המלאה לסדנה נשלחת אלייך למייל ברגעים אלה.
+  </p>
+
+  <div class="email-notice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+    <span>לא מצאת את המייל?<br>שווה לבדוק בתיקיית הספאם או בקידומי מכירות.</span>
+  </div>
+
+  <div class="wa-teaser">
+    בהמשך העמוד מחכה לך<br><strong>הזמנה לקבוצת הוואטסאפ הבלעדית שלנו</strong>
+    <span class="scroll-arr">↓</span>
+  </div>
+</div>
+
+<!-- ═══ OTO ═══ -->
+<section class="oto-sec">
+  <div class="wrap">
+    <div class="oto-box">
+
+      <div class="oto-head">
+        <p>↓ הזדמנות חד פעמית ↓</p>
+      </div>
+
+      <div class="oto-body">
+        <h2 class="oto-title" style="margin-bottom:12px;text-align:center">
+          <span style="font-size:clamp(16px,3vw,22px);font-weight:700;display:block;opacity:.85;margin-bottom:6px">התפנקת בסדנת הקראמבל קוקיז?</span>
+          <span class="gold-text" style="font-size:clamp(26px,5vw,40px);font-weight:900;display:block">עכשיו אני רוצה לפנק אותך!</span>
+        </h2>
+        <p class="oto-subtitle">הצעה בלעדית לרוכשות הסדנה</p>
+        <p style="text-align:center;font-size:17px;font-weight:700;color:var(--cream);margin:10px 0 20px">סדנה מדהימה במחיר מיוחד!</p>
+
+        <!-- תמונה ראשונה -->
+        <div class="oto-img">
+          <img src="rugelach-banner.png" alt="מגולגלות בכל הטעמים">
+        </div>
+
+        <h3 style="text-align:center;margin-bottom:16px;line-height:1.3">
+          <span style="font-size:clamp(17px,3.5vw,22px);font-weight:700;color:var(--white);display:block;margin-bottom:4px">סדנת</span>
+          <span class="gold-text" style="font-size:clamp(30px,7vw,50px);font-weight:900;display:block">מגולגלות בכל הטעמים</span>
+        </h3>
+        <p class="oto-desc">
+          פריכות מבחוץ ועסיסיות מבפנים,<br>
+          מחכה לך עכשיו ב-<strong>97 ₪ בלבד</strong> במקום 297 ₪.<br>
+          זו לא הנחה רגילה.<br>
+          זו הטבה אישית ממני אלייך,<br>
+          ורק כאן,<br>
+          רק עכשיו.
+        </p>
+
+        <div class="oto-timer" style="margin-bottom:28px">
+          <div class="oto-timer-label">ההצעה נעלמת בעוד:</div>
+          <div class="oto-timer-row" dir="ltr">
+            <div class="oto-tunit"><div class="oto-tdig" id="ot-m">10</div><div class="oto-tlab">דקות</div></div>
+            <div class="oto-tsep">:</div>
+            <div class="oto-tunit"><div class="oto-tdig" id="ot-s">00</div><div class="oto-tlab">שניות</div></div>
+          </div>
+        </div>
+
+        <div class="oto-includes">
+          <div class="oto-includes-title">מה מחכה לך בסדנת מגולגלות בכל הטעמים?</div>
+          <ul>
+            <li>עבודה נכונה עם בצקים פריכים, כמו שאי אפשר ללמוד מספר</li>
+            <li>פרלינים עשירים ומדויקים בעבודת יד</li>
+            <li>רידוד, מילוי, גלגול ואפייה נכונה. צעד אחר צעד</li>
+            <li>הבנה של איך ליצור כל פעם טעם חדש שרק שלך</li>
+            <li>חיתוך מדויק ומושלם, באפס מאמץ</li>
+          </ul>
+        </div>
+
+        <div class="oto-price-row">
+          <div><span class="oto-price-now" style="animation:price-pulse 2s ease-in-out infinite;display:inline-block">97</span><span class="oto-price-cur"> ₪</span></div>
+          <span class="oto-price-orig">297 ₪</span>
+        </div>
+        <p class="oto-price-note"><strong>חסכי 200 ₪.<br>רק עכשיו,<br>רק בגלל שרכשת היום.</strong></p>
+
+        <a id="oto-yes-btn" href="https://secure.cardcom.solutions/EA/EA5/xH5rwX6Wskq6wQPz4QcuKg/PaymentSP?SuccessRedirectUrl=https%3A%2F%2Flp.dana-lachmi.co.il%2Fcrumbl-cookies%2Fthank-you-bundle.html" class="oto-yes" onclick="try{localStorage.setItem('fb_purchase_value','97');try{fbq('track','InitiateCheckout',{currency:'ILS',value:97});}catch(e){}localStorage.setItem('fb_purchase_ticket','tk'+Date.now()+Math.random().toString(36).slice(2,10));localStorage.setItem('fb_purchase_ts',Date.now().toString());}catch(e){}">
+          כן! קחי אותי למגולגלות ←
+        </a>
+        <button class="oto-no" onclick="skipOto()">לא תודה, אני מוותרת על ההצעה</button>
+
+        <!-- תמונה שנייה - ללא רקע -->
+        <img src="rugelach-nobg.png" alt="מגולגלות" style="display:block;width:100%;max-width:420px;margin:28px auto 0;">
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHATSAPP ═══ -->
+<section class="wa-sec">
+  <div class="wrap">
+    <div class="wa-box">
+      <div class="wa-logo-wrap">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <h3>הצטרפי לקבוצת <span class="gold-text">עד לתוצאה המושלמת</span></h3>
+      <p>קבוצת וואטסאפ בלעדית למשתתפות הסדנאות.<br>טיפים,<br>תמונות,<br>עזרה הדדית,<br>ודנה עצמה בפנים.</p>
+      <a href="https://chat.whatsapp.com/Cx1OlhrXW6L6jzEiseXPam?mode=gi_t" target="_blank" class="wa-join-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#0a2e14" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        אני מצטרפת לקהילה
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-sig">אוהבת המון, <span>דנה</span> ♥</div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/dana_lachmi/" target="_blank" aria-label="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.facebook.com/danalachmichoice/" target="_blank" aria-label="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://wa.me/972526606234" target="_blank" aria-label="WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+    <div class="footer-links">
+      <a href="https://dana-lachmi.co.il/תקנון/" target="_blank">תקנון ומדיניות פרטיות</a>
+      <a href="../accessibility.html">הצהרת נגישות</a>
+    </div>
+    <div class="footer-copy">© 2026 דנה לחמי, Bakery House. כל הזכויות שמורות.</div>
+  </div>
+</footer>
+
+<!-- ═══ CONFETTI ═══ -->
+<script>
+(function(){
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, particles = [];
+  const COLORS = ['#C8A55A','#E8C87C','#F8F5F0','#8A6C30','#EDE3CE','#ffffff','#f5d77e'];
+
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function Particle(){
+    this.x  = Math.random() * W;
+    this.y  = Math.random() * H - H;
+    this.w  = Math.random() * 10 + 5;
+    this.h  = Math.random() * 5  + 3;
+    this.r  = Math.random() * Math.PI * 2;
+    this.rv = (Math.random() - .5) * .2;
+    this.vx = (Math.random() - .5) * 3;
+    this.vy = Math.random() * 5 + 4;
+    this.c  = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.alpha = 1;
+  }
+
+  function spawn(n){ for(let i=0;i<n;i++) particles.push(new Particle()); }
+
+  let frame = 0;
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach((p, i) => {
+      p.x  += p.vx;
+      p.y  += p.vy;
+      p.r  += p.rv;
+      p.vy += .12;
+      if(p.y > H + 20) { particles.splice(i, 1); return; }
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    requestAnimationFrame(draw);
+  }
+
+  spawn(40);
+  draw();
+
+  // Stop spawning after 2s, remove canvas after 3.5s
+  setTimeout(() => { canvas.style.transition = 'opacity .6s'; canvas.style.opacity = '0'; }, 2000);
+  setTimeout(() => { canvas.remove(); }, 3500);
+})();
+</script>
+
+<!-- ═══ OTO TIMER ═══ -->
+<script>
+const OTO_DURATION = 10 * 60; // 10 דקות בשניות
+let otoDone = false;
+
+(function(){
+  const key   = 'crumbl_oto_end';
+  const saved = localStorage.getItem(key);
+  let end;
+  if(saved && parseInt(saved) > Date.now()){
+    end = parseInt(saved);
+  } else {
+    end = Date.now() + OTO_DURATION * 1000;
+    localStorage.setItem(key, end);
+  }
+
+  function padOto(n){ return String(n).padStart(2,'0'); }
+
+  function tickOto(){
+    if(otoDone) return;
+    const diff = Math.max(0, end - Date.now());
+    const m = Math.floor(diff / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const mEl = document.getElementById('ot-m');
+    const sEl = document.getElementById('ot-s');
+    if(mEl) mEl.textContent = padOto(m);
+    if(sEl) sEl.textContent = padOto(s);
+
+    // אדום כשפחות מדקה
+    if(diff < 60000){
+      [mEl, sEl].forEach(el => { if(el) el.classList.add('urgent'); });
+    }
+
+    if(!diff){
+      otoDone = true;
+      const btn = document.getElementById('oto-yes-btn');
+      if(btn){
+        btn.textContent = 'ההצעה פגה. תודה';
+        btn.style.cssText += ';background:#504840;animation:none;pointer-events:none;cursor:default;opacity:.6';
+      }
+    }
+  }
+
+  tickOto();
+  setInterval(tickOto, 1000);
+})();
+
+// ── צירוף פרמטרי המקור (UTM) לקישור ה-OTO — כדי לייחס גם את רכישת המגולגלות למודעה ──
+(function(){
+  try {
+    const tracking = JSON.parse(localStorage.getItem('dana_tracking') || '{}');
+    if (!Object.keys(tracking).length) return;
+    const btn = document.getElementById('oto-yes-btn');
+    if (!btn || !btn.href) return;
+    const url = new URL(btn.href);
+    Object.keys(tracking).forEach(k => url.searchParams.set(k, tracking[k]));
+    btn.href = url.toString();
+  } catch(_) {}
+})();
+
+function skipOto(){
+  const box = document.querySelector('.oto-box');
+  if(box){
+    box.style.transition = 'opacity .4s, transform .4s';
+    box.style.opacity = '0';
+    box.style.transform = 'translateY(20px)';
+    setTimeout(() => { box.remove(); }, 420);
+  }
+}
+</script>
+
+<script>
+window.addEventListener('load', function(){
+  if (window !== window.top) return; // קארדקום טוען iframe — לא יורים פיקסל
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  function _params_oid(){var p=new URLSearchParams(window.location.search);return p.get('internaldealnumber')||p.get('DocumentId')||p.get('InvoiceNumber')||p.get('lowprofilecode')||p.get('LowProfileId')||null;}
+  fbq('init','1608324479735138');
+  fbq('track','PageView');
+  var _params = new URLSearchParams(window.location.search);
+  var _orderId = _params_oid();
+  var _stored = parseFloat(localStorage.getItem('fb_purchase_value') || '0');
+  var _ticket = localStorage.getItem('fb_purchase_ticket');
+  var _tstamp = parseFloat(localStorage.getItem('fb_purchase_ts') || '0');
+  var _fresh  = !!_ticket && _tstamp > 0 && (Date.now() - _tstamp) < 86400000; // 24 שעות
+  // יורים Purchase רק על הוכחת רכישה: מספר עסקה מקארדקום, או כרטיס תשלום טרי מהמכשיר הזה
+  if (!_orderId && !_fresh) return;
+  var _eventId = _orderId ? ('cardcom_' + _orderId) : ('tk_' + _ticket);
+  var _key = 'fb_purchase_evt_' + _eventId;
+  if (localStorage.getItem(_key)) return;          // דדופ קבוע לפי מזהה אירוע
+  localStorage.setItem(_key, Date.now().toString());
+  localStorage.removeItem('fb_purchase_value');
+  localStorage.removeItem('fb_purchase_ticket');
+  localStorage.removeItem('fb_purchase_ts');
+  var _ev = {currency:'ILS', value: (_stored > 0) ? _stored : 197};
+  if (_orderId) _ev.order_id = _orderId;
+  // הרכישות נספרות מהשרת (Conversions API מקארדקום) — הפיקסל בדפדפן לא יורה Purchase, כדי למנוע ספירה כפולה. כובה 30.7.2026
+
+  // fbq('track','Purchase', _ev, {eventID: _eventId});
+});
+</script>
+</body>
+</html>

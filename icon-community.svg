@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+    <stop offset="0%" stop-color="#241a06"/>
+    <stop offset="100%" stop-color="#080604"/>
+  </radialGradient>
+  <radialGradient id="cglow" cx="50%" cy="50%" r="45%">
+    <stop offset="0%" stop-color="#C8A550" stop-opacity="0.15"/>
+    <stop offset="100%" stop-color="#C8A550" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="15%" y1="0%" x2="85%" y2="100%">
+    <stop offset="0%" stop-color="#FBF0A0"/>
+    <stop offset="25%" stop-color="#E2B84A"/>
+    <stop offset="60%" stop-color="#9A6C18"/>
+    <stop offset="100%" stop-color="#C8A040"/>
+  </linearGradient>
+  <linearGradient id="goldB" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#F0D070"/>
+    <stop offset="100%" stop-color="#8A6018"/>
+  </linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.9"/>
+    <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#C8A550" flood-opacity="0.35"/>
+  </filter>
+</defs>
+<rect width="220" height="220" rx="26" fill="url(#bg)"/>
+<rect width="220" height="220" rx="26" fill="url(#cglow)"/>
+<!-- 3 people silhouettes -->
+<!-- Center person (biggest) -->
+<g filter="url(#sh)">
+  <circle cx="110" cy="82" r="24" fill="url(#gold)"/>
+  <circle cx="110" cy="78" r="10" fill="rgba(255,248,160,0.3)"/>
+  <path d="M72,148 Q72,118 110,118 Q148,118 148,148 L148,155 Q148,158 145,158 L75,158 Q72,158 72,155 Z" fill="url(#gold)"/>
+  <path d="M72,148 Q72,128 110,124" fill="none" stroke="rgba(255,248,160,0.25)" stroke-width="4"/>
+</g>
+<!-- Left person (smaller, behind) -->
+<g filter="url(#sh)" opacity="0.85">
+  <circle cx="60" cy="92" r="18" fill="url(#goldB)"/>
+  <circle cx="60" cy="89" r="7" fill="rgba(255,248,160,0.25)"/>
+  <path d="M30,152 Q30,126 60,126 Q90,126 90,152" fill="url(#goldB)"/>
+</g>
+<!-- Right person (smaller, behind) -->
+<g filter="url(#sh)" opacity="0.85">
+  <circle cx="160" cy="92" r="18" fill="url(#goldB)"/>
+  <circle cx="160" cy="89" r="7" fill="rgba(255,248,160,0.25)"/>
+  <path d="M130,152 Q130,126 160,126 Q190,126 190,152" fill="url(#goldB)"/>
+</g>
+<!-- Heart above center -->
+<g filter="url(#sh)">
+  <path d="M110,54 Q110,46 117,46 Q124,46 124,54 Q124,58 110,68 Q96,58 96,54 Q96,46 103,46 Q110,46 110,54 Z" fill="url(#gold)"/>
+  <path d="M110,50 Q110,47 113,47 Q116,47 116,50" fill="none" stroke="rgba(255,248,160,0.45)" stroke-width="2"/>
+</g>
+</svg>

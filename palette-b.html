@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אפשרות ב' — ורוד פטל ושוקולד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #FFF5F5;   /* ורוד שמנת עדין */
+    --bg2:     #FCE9EC;   /* ורוד מעט עמוק יותר */
+    --card:    #FFFFFF;
+    --ink:     #3B2222;   /* שוקולד כהה חמים */
+    --ink-dim: #7A5A5C;
+    --berry:   #C94F6D;   /* פטל */
+    --berry-br:#E87D97;
+    --choco:   #5C3320;   /* שוקולד */
+    --border:  rgba(201,79,109,.16);
+    --green:   #4A8C6A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Heebo',sans-serif; background:var(--bg); color:var(--ink); direction:rtl; text-align:center; line-height:1.65; padding-bottom:86px; }
+  .ubar { background:linear-gradient(135deg, #a83a55, var(--berry), var(--berry-br), var(--berry), #a83a55); background-size:300% auto; animation:shimmer 5s linear infinite; color:#fff; font-size:13.5px; font-weight:700; padding:10px 14px; display:flex; align-items:center; justify-content:center; gap:12px; }
+  .ubar a { background:#fff; color:var(--berry); font-weight:800; font-size:12.5px; padding:5px 14px; border-radius:100px; text-decoration:none; }
+  @keyframes shimmer { 0% { background-position:200% center; } 100% { background-position:-200% center; } }
+  .wrap { max-width:520px; margin:0 auto; padding:36px 20px; }
+  .pre { font-size:14px; color:var(--ink-dim); margin-bottom:14px; }
+  h1 { font-size:clamp(30px,7.4vw,44px); font-weight:900; line-height:1.18; color:var(--choco); }
+  h1 .accent { display:block; background:linear-gradient(135deg, #a83a55, var(--berry), var(--berry-br), var(--berry)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shimmer 5s linear infinite; }
+  .sub { font-size:15.5px; color:var(--ink-dim); margin-top:14px; }
+  .sub strong { color:var(--ink); }
+  .cta { display:inline-block; margin-top:22px; background:linear-gradient(135deg, #a83a55, var(--berry), var(--berry-br), var(--berry), #a83a55); background-size:300% auto; animation:shimmer 6s linear infinite; color:#fff; font-size:17px; font-weight:900; padding:16px 36px; border-radius:14px; text-decoration:none; box-shadow:0 10px 28px rgba(201,79,109,.32); }
+  .note { font-size:12px; color:#a98b8d; margin-top:12px; }
+
+  .sec2 { background:var(--bg2); padding:40px 20px; margin-top:40px; }
+  .h2 { font-size:24px; font-weight:900; color:var(--choco); }
+  .h2 .accent { color:var(--berry); }
+  .card { background:var(--card); border:1.5px solid var(--berry-br); border-radius:22px; padding:26px 22px; max-width:420px; margin:26px auto 0; box-shadow:0 14px 40px rgba(201,79,109,.14); text-align:center; }
+  .badge { display:inline-block; background:rgba(201,79,109,.1); border:1px solid rgba(201,79,109,.35); color:var(--berry); font-size:12px; font-weight:800; padding:4px 14px; border-radius:100px; margin-bottom:12px; }
+  .feat { display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px; color:var(--ink-dim); text-align:right; }
+  .feat:last-of-type { border-bottom:none; }
+  .feat::before { content:'✓'; color:var(--berry); font-weight:700; }
+  .feat span { margin-right:auto; font-size:12.5px; color:#ab9193; white-space:nowrap; padding-right:10px; }
+  .orig { font-size:15px; color:#ab9193; text-decoration:line-through; margin-top:16px; }
+  .price { font-size:56px; font-weight:900; color:var(--berry); line-height:1.1; }
+  .save { display:inline-block; font-size:14px; font-weight:700; color:var(--green); background:rgba(74,140,106,.1); border-radius:8px; padding:3px 14px; margin-top:6px; }
+  .card .cta { width:100%; margin-top:18px; padding:14px 20px; }
+
+  .sec3 { padding:40px 20px 10px; }
+  .wa { background:var(--card); border:1px solid var(--border); border-radius:14px; max-width:340px; margin:22px auto 0; padding:14px; box-shadow:0 8px 24px rgba(201,79,109,.1); }
+  .wa .bubble { background:#FDEFF2; border-radius:12px; padding:12px 14px; font-size:14px; color:var(--ink); text-align:right; }
+  .wa .time { font-size:11px; color:#ab9193; text-align:left; margin-top:6px; }
+  .bottom { position:fixed; bottom:0; right:0; left:0; background:rgba(255,250,250,.96); border-top:1px solid var(--border); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  .bottom a { display:block; max-width:520px; margin:0 auto; background:linear-gradient(135deg, #a83a55, var(--berry), var(--berry-br), var(--berry), #a83a55); background-size:300% auto; animation:shimmer 5s linear infinite; color:#fff; font-size:16px; font-weight:900; padding:14px 20px; border-radius:12px; text-decoration:none; box-shadow:0 4px 20px rgba(201,79,109,.4); }
+  .tag { position:fixed; top:56px; left:10px; background:var(--berry); color:#fff; font-size:11px; font-weight:800; padding:4px 12px; border-radius:100px; z-index:99; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="tag">אפשרות ב'</div>
+<div class="ubar"><span>הטבת השקה לזמן מוגבל ✨ תפסי מקום לפני שנגמר !</span><a href="#">אני רוצה ←</a></div>
+
+<div class="wrap">
+  <p class="pre">לכבוד יום ההולדת שלי,<br>החלטתי לחשוף את המתכון לעוגת השוקולד המושלמת שלי.</p>
+  <h1>עוגת השוקולד המושלמת<span class="accent">&rlm;#&rlm; המתכון הכי שמור שלי</span></h1>
+  <p class="sub">כי כל אחת חייבת שיהיה לה מתכון לעוגת שוקולד כזו.<br><strong>שתמיד תצליח</strong><br><strong>שאפשר להכין בקלות לכל אירוע</strong><br><strong>ושתהיה הכוכבת שלך !</strong></p>
+  <a class="cta" href="#">אני רוצה את עוגת השוקולד המושלמת ←</a>
+  <div class="note">מבצע יום הולדת · גישה מיידית · בלי ציוד מיוחד</div>
+</div>
+
+<div class="sec2">
+  <div class="h2">כמה זה <span class="accent">שווה לך?</span></div>
+  <div class="card">
+    <div class="badge">✨ הטבת השקה</div>
+    <div class="feat">סרטון הדרכה מלא שלב אחר שלב<span>שווי 97 ₪</span></div>
+    <div class="feat">PDF מפורט עם המתכון להדפסה<span>שווי 49 ₪</span></div>
+    <div class="feat">בונוס: מתכון כדורי השוקולד<span>שווי 47 ₪</span></div>
+    <div class="orig">₪297 שווי כולל</div>
+    <div class="price">₪97</div>
+    <div class="save">חיסכון של ₪200 בהטבת ההשקה!</div>
+    <a class="cta" href="#">אני בפנים !</a>
+  </div>
+</div>
+
+<div class="sec3">
+  <div class="h2">מה אומרות מי שכבר הכינו את<br><span class="accent">עוגת השוקולד המושלמת ?</span></div>
+  <div class="wa">
+    <div class="bubble">עוגת החלומות הזאת פשוט מטורפת!<br>המתכון מושלם ❤️</div>
+    <div class="time">17:01</div>
+  </div>
+</div>
+
+<div class="bottom"><a href="#">דנה, אני בפנים !</a></div>
+</body>
+</html>
