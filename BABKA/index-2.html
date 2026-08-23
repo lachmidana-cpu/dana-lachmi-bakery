@@ -1163,7 +1163,7 @@
       <div id="join-count-box" style="background:rgba(224,82,82,.06);border:1px solid rgba(224,82,82,.28);border-radius:18px;padding:18px 20px">
         <div style="text-align:center;margin-bottom:10px">
           <div style="font-size:clamp(42px,11vw,66px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--white)">
-            <span id="spots-num" style="color:#E05252">219</span><span style="font-size:clamp(22px,6vw,36px);color:var(--muted);font-weight:700">/300</span>
+            <span id="spots-num" style="color:#E05252">412</span><span style="font-size:clamp(22px,6vw,36px);color:var(--muted);font-weight:700">/500</span>
           </div>
           <span style="font-size:14px;font-weight:600;color:var(--cream-dim);display:block;margin-top:5px">ניצלו את מחיר ההשקה</span>
         </div>
@@ -1295,12 +1295,12 @@
     </h2>
     <p class="fi" style="color:var(--cream-dim);font-size:clamp(15px,2vw,18px);margin:16px auto 32px;max-width:520px;line-height:1.7">
       197 ₪ חד פעמי. גישה לצמיתות.<br>
-      <strong style="color:var(--cream)">המחיר הזה תקף ל-300 הרוכשות הראשונות בלבד.</strong>
+      <strong style="color:var(--cream)">המחיר הזה תקף ל-500 הרוכשות הראשונות בלבד.</strong>
     </p>
     <div class="fi">
       <a href="#form-sec" class="main-cta">אני רוצה ללמוד להכין את עוגות השמרים המושחתות שלי ←</a>
     </div>
-    <p class="fi" style="color:var(--muted);font-size:13px;margin-top:18px">המחיר עולה ברגע שנסגרים 300 המקומות. לא ניתן להאריך.</p>
+    <p class="fi" style="color:var(--muted);font-size:13px;margin-top:18px">המחיר עולה ברגע שנסגרים 500 המקומות. לא ניתן להאריך.</p>
   </div>
 </section>
 
@@ -1323,7 +1323,7 @@
       <a href="https://dana-lachmi.co.il/תקנון/" target="_blank" rel="noopener noreferrer">תקנון ומדיניות פרטיות</a>
       <a href="../accessibility.html">הצהרת נגישות</a>
     </div>
-    <div class="footer-copy">© 2026 דנה לחמי, Bakery House. כל הזכויות שמורות.<br>המחיר המוצג תקף ל-300 הרוכשות הראשונות בלבד. לא ניתן לשלב עם הנחות אחרות.</div>
+    <div class="footer-copy">© 2026 דנה לחמי, Bakery House. כל הזכויות שמורות.<br>המחיר המוצג תקף ל-500 הרוכשות הראשונות בלבד. לא ניתן לשלב עם הנחות אחרות.</div>
   </div>
 </footer>
 
@@ -1340,20 +1340,22 @@ const _utmRef = (function(){
   return parts.length ? encodeURIComponent(parts.join('|')) : '';
 })();
 
-// ── Counters (219/300, +2 ליום — זהה למקור) ──
+// ── Counters (412/500, +2 ליום — זהה למקור) ──
 (function(){
   const now = Date.now();
   const OFFER_START = new Date('2026-07-08T00:00:00').getTime();
   const daysSince = now < OFFER_START ? 0 : (now - OFFER_START) / 86400000;
 
-  const offerCount = Math.min(300, Math.floor(219 + daysSince * 2));
+  const OFFER2_START = new Date('2026-08-17T00:00:00').getTime();
+  const offerDays = now < OFFER2_START ? 0 : (now - OFFER2_START) / 86400000;
+  const offerCount = Math.min(500, Math.floor(412 + offerDays * 2));
   const spotsEl = document.getElementById('spots-num');
   const barEl   = document.getElementById('spots-bar');
   const remEl   = document.getElementById('spots-remaining');
 
   if(spotsEl) spotsEl.textContent = '0';
   if(barEl)   barEl.style.width = '0%';
-  if(remEl)   remEl.textContent = '300';
+  if(remEl)   remEl.textContent = '500';
 
   function runCountUp() {
     const duration = 1800;
@@ -1363,8 +1365,8 @@ const _utmRef = (function(){
       const eased = 1 - Math.pow(1 - p, 3);
       const val   = Math.round(offerCount * eased);
       if(spotsEl) spotsEl.textContent = val;
-      if(barEl)   barEl.style.width = Math.round(val / 300 * 100) + '%';
-      if(remEl)   remEl.textContent = 300 - val;
+      if(barEl)   barEl.style.width = Math.round(val / 500 * 100) + '%';
+      if(remEl)   remEl.textContent = 500 - val;
       if(p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -1377,8 +1379,8 @@ const _utmRef = (function(){
     obs.observe(spotsEl);
   } else {
     if(spotsEl) spotsEl.textContent = offerCount;
-    if(barEl)   barEl.style.width = Math.round(offerCount / 300 * 100) + '%';
-    if(remEl)   remEl.textContent = 300 - offerCount;
+    if(barEl)   barEl.style.width = Math.round(offerCount / 500 * 100) + '%';
+    if(remEl)   remEl.textContent = 500 - offerCount;
   }
 })();
 

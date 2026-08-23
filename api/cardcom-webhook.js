@@ -128,6 +128,61 @@ function readBody(req) {
   });
 }
 
+/* ── איתור הסכום ──────────────────────────────────────────────────────────
+   17.8: האבחון החזיר CCFields_TaER — קארדקום שולחת מזהה עסקה, מייל וקוד תשובה,
+   אבל את הסכום בשם שדה שלא היה ברשימה, ולכן כל רכישה נפסלה לפני השליחה למטא.
+   במקום לנחש שם אחד, מנסים רשימה רחבה ואז נופלים לחיפוש לפי תבנית: כל שדה
+   שהשם שלו רומז על סכום והערך שלו מספר חיובי. מחזירים גם את שם השדה שנמצא
+   כדי לדווח אותו באבחון ולסגור את הפינה הזו סופית.                        */
+const AMOUNT_NAMES = [
+  'Amount', 'SumToBill', 'DealSum', 'Sum', 'SumInStallments', 'suminstallments',
+  'TotalSum', 'Total', 'TranzactionSum', 'TransactionSum', 'SumWithVat',
+  'sumbeforediscount', 'Price', 'Debit', 'ammount', 'SumPay', 'PaymentSum',
+  'SumInAgorot', 'suminagorot',
+];
+
+/* 17.8: קארדקום שולחת את הסכום בשדה SumInAgorot — כלומר באגורות, לא בשקלים.
+   בלי ההמרה הזאת רכישה של 197 ש"ח נשלחה למטא כ-19,700 ש"ח. כל שדה ששמו מרמז
+   על אגורות מחולק ב-100. בנוסף יש בלם ביטחון: אם התוצאה גבוהה בצורה לא סבירה
+   ביחס לטווח המחירים של דנה, מניחים שזו יחידה קטנה ומחלקים. עדיף לפספס סכום
+   מאשר לדווח פי מאה ולעוות את כל הדוחות.                                    */
+const MAX_PLAUSIBLE = 5000;   // העסקה הגדולה ביותר שנצפתה היא כמה מאות ש"ח
+
+function toShekels(key, raw) {
+  let v = parseFloat(String(raw).replace(/[^\d.\-]/g, ''));
+  if (!isFinite(v) || v <= 0) return 0;
+  if (/agor/i.test(String(key))) v = v / 100;
+  // בלם: יחידה קטנה שלא זוהתה לפי השם
+  if (v > MAX_PLAUSIBLE && v / 100 >= 1) v = v / 100;
+  return v;
+}
+
+function findAmount(obj) {
+  const candidates = [];
+  const lower = {};
+  for (const k of Object.keys(obj || {})) lower[k.toLowerCase()] = k;
+
+  for (const name of AMOUNT_NAMES) {
+    const realKey = lower[name.toLowerCase()];
+    if (!realKey) continue;
+    const v = toShekels(realKey, obj[realKey]);
+    if (v > 0) candidates.push({ value: v, key: realKey, known: true });
+  }
+  if (!candidates.length) {
+    for (const k of Object.keys(obj || {})) {
+      if (!/sum|amount|total|price|debit|pay/i.test(k)) continue;
+      if (/count|num|installment[s]?$|payments$/i.test(k) && !/sum/i.test(k)) continue;
+      const v = toShekels(k, obj[k]);
+      if (v > 0) candidates.push({ value: v, key: k, known: false });
+    }
+  }
+  if (!candidates.length) return { value: 0, key: null };
+  // שדות שונים של אותה עסקה אמורים להסכים אחרי ההמרה. לוקחים את הגבוה,
+  // שהוא הסכום המלא ולא תשלום בודד.
+  candidates.sort((a, b) => b.value - a.value);
+  return candidates[0];
+}
+
 // קארדקום שולחת שמות שדות בכמה וריאציות — מחפשים ללא תלות באותיות גדולות/קטנות
 function pick(obj, names) {
   const lower = {};
@@ -193,7 +248,8 @@ module.exports = async function handler(req, res) {
   const respCode = pick(merged, ['ResponseCode', 'DealResponse', 'OperationResponse']);
   const tranId = pick(merged, ['TranzactionId', 'InternalDealNumber', 'internaldealnumber', 'TransactionId', 'DealNumber']);
   const lowProfile = pick(merged, ['LowProfileId', 'lowprofilecode', 'LowProfileCode']);
-  const amount = parseFloat(pick(merged, ['Amount', 'SumToBill', 'DealSum', 'Sum']) || '0');
+  const amountInfo = findAmount(merged);
+  const amount = amountInfo.value;
   const email = pick(merged, ['CardOwnerEmail', 'Email', 'UserEmail']);
   const phone = pick(merged, ['CardOwnerPhone', 'Phone', 'Mobile']);
   const fullName = pick(merged, ['CardOwnerName', 'CustomerName', 'Name']);
@@ -338,7 +394,13 @@ module.exports = async function handler(req, res) {
     console.log('CAPI', eventId, amount, JSON.stringify({
       params: Object.keys(user_data), enriched: !!enrich, meta: out,
     }));
-    if (!q.nodiag) await pingDiagnostic(out.error ? 'CCHookMetaError' : 'CCHookSent');
+    if (!q.nodiag) {
+      await pingDiagnostic(out.error ? 'CCHookMetaError' : 'CCHookSent');
+      // מדווחים באיזה שם שדה נמצא הסכום, כדי לקבע אותו ברשימה ולהסיר את הניחוש
+      if (amountInfo.key) {
+        await pingDiagnostic('CCAmountKey_' + String(amountInfo.key).replace(/[^A-Za-z0-9]/g, '').slice(0, 30));
+      }
+    }
     res.statusCode = 200;
     return res.end(out.error ? 'meta-error' : 'ok');
   } catch (e) {
